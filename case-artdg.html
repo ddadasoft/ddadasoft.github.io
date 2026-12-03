@@ -3,120 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오: artdg.com을 옮겨 다시 만든 일 | 따다소프트</title>
-<meta name="description" content="artdg.com 사례. 그누보드와 영카트 쇼핑몰을 Next.js 정적 사이트와 Cloudflare Workers, D1 관리자로 옮겨 다시 만든 일과 관리자 화면입니다.">
-<meta name="color-scheme" content="light dark">
+<title>artdg.com 쇼핑몰 재구축 사례 | 따다소프트</title>
+<meta name="description" content="artdg.com 사례. 그누보드와 영카트 쇼핑몰을 Next.js 정적 사이트와 Cloudflare Workers, D1 관리자로 옮겨 다시 만든 일입니다. 네이버페이 연동 완료, 관리자 화면과 안전장치, 검색 노출까지 정리했습니다.">
+<meta name="theme-color" content="#121418">
+<meta property="og:type" content="article">
+<meta property="og:title" content="artdg.com 쇼핑몰 재구축 사례 | 따다소프트">
+<meta property="og:description" content="운영 중인 쇼핑몰을 옮겨 다시 만들고, 네이버페이 연동과 관리자를 갖춘 사례입니다.">
+<meta property="og:url" content="https://ddadasoft.com/case-artdg.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<style>html{scroll-padding-top:128px}</style>
 </head>
 <body>
-<!--sprite-->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-done" viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="currentColor"/></symbol>
-  <symbol id="i-part" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 1a5 5 0 0 0 0 10z" fill="currentColor"/></symbol>
-  <symbol id="i-none" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="m-hi" viewBox="0 0 270 220">
-    
-<path class="s" d="M104 166v20h-14M156 166v20h14"/>
-<rect class="sb" x="50" y="34" width="160" height="132" rx="26"/>
-<path class="sa" d="M50 62v-2a26 26 0 0 1 26-26h108a26 26 0 0 1 26 26v2z"/>
-<rect class="fo" x="68" y="44" width="34" height="8" rx="4"/>
-<ellipse class="fc" cx="82" cy="128" rx="9" ry="6"/><ellipse class="fc" cx="178" cy="128" rx="9" ry="6"/>
-<path class="sc" d="M72 143l8 6-8 6M88 155h14"/>
-
-    <path class="s" d="M50 118q-22 6-22 30"/><circle class="sb" cx="28" cy="154" r="9"/>
-    <path class="s" d="M210 118q26-4 28-34"/><circle class="sb" cx="238" cy="76" r="9"/>
-    <path class="sc" d="M222 50l-6-8M240 44v-10M258 50l6-8"/>
-    <circle class="fi eye" cx="106" cy="98" r="9"/><circle class="fi eye" cx="154" cy="98" r="9"/>
-    <path class="s" d="M116 120q14 14 28 0"/>
-  </symbol>
-  <symbol id="m-work" viewBox="0 0 270 220">
-    
-<path class="s" d="M104 166v20h-14M156 166v20h14"/>
-<rect class="sb" x="50" y="34" width="160" height="132" rx="26"/>
-<path class="sa" d="M50 62v-2a26 26 0 0 1 26-26h108a26 26 0 0 1 26 26v2z"/>
-<rect class="fo" x="68" y="44" width="34" height="8" rx="4"/>
-<ellipse class="fc" cx="82" cy="128" rx="9" ry="6"/><ellipse class="fc" cx="178" cy="128" rx="9" ry="6"/>
-<path class="sc" d="M72 143l8 6-8 6M88 155h14"/>
-
-    <path class="s" d="M50 118q-22 6-22 30"/><circle class="sb" cx="28" cy="154" r="9"/>
-    <path class="s" d="M210 118q22 6 22 30"/><circle class="sb" cx="232" cy="154" r="9"/>
-    <path class="sc" d="M224 38l-12 11 12 11M250 38l12 11-12 11"/>
-    <circle class="fi eye" cx="106" cy="102" r="7"/><circle class="fi eye" cx="154" cy="102" r="7"/>
-    <path class="s" d="M94 88h20M146 88h20M118 126h24"/>
-  </symbol>
-  <symbol id="m-done" viewBox="0 0 270 220">
-    
-<path class="s" d="M104 166v20h-14M156 166v20h14"/>
-<rect class="sb" x="50" y="34" width="160" height="132" rx="26"/>
-<path class="sa" d="M50 62v-2a26 26 0 0 1 26-26h108a26 26 0 0 1 26 26v2z"/>
-<rect class="fo" x="68" y="44" width="34" height="8" rx="4"/>
-<ellipse class="fc" cx="82" cy="128" rx="9" ry="6"/><ellipse class="fc" cx="178" cy="128" rx="9" ry="6"/>
-<path class="sc" d="M72 143l8 6-8 6M88 155h14"/>
-
-    <path class="s" d="M50 118q-22 6-22 30"/><circle class="sb" cx="28" cy="154" r="9"/>
-    <rect class="sb" x="226" y="70" width="16" height="24" rx="8"/>
-    <path class="s" d="M210 120q22 2 24-14"/><circle class="sb" cx="234" cy="102" r="12"/>
-    <path class="sc" d="M12 36l9 9 17-20"/>
-    <path class="s" d="M92 106q14-18 28 0M140 106q14-18 28 0"/>
-    <path class="sk" d="M114 120h32q-2 18-16 18t-16-18z"/>
-  </symbol>
-</svg>
-<!--/sprite-->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">따다소프트</a>
-    <nav aria-label="사례 이동">
-      <a href="#ch1">이관과 구조</a>
-      <a href="#arch">설계 결정</a>
-      <a href="#ch2">관리자</a>
-      <a href="#ch3">주문</a>
-      <a href="#seo">검색</a>
-      <a href="#ch4">함께 드린 것</a>
-      <a href="#state">만든 기능</a>
+    <a class="brand" href="index.html" aria-label="따다소프트 홈"><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"></a>
+    <nav aria-label="사이트 이동">
+      <a href="index.html#work">사례</a>
+      <a href="index.html#services">서비스</a>
+      <a href="index.html#process">진행 방식</a>
+      <a href="index.html#team">팀</a>
+      <a href="index.html#quote">견적 안내</a>
     </nav>
-    <a class="btn" href="mailto:ddadasoft@gmail.com">메일 문의</a>
+    <a class="btn" href="index.html#quote">견적 요청</a>
   </div>
 </header>
 
 <main id="main">
 
-<div class="wrap page-head">
-  <div class="ph">
-  <div>
-  <p class="crumb"><a href="index.html#proof">← 포트폴리오로</a></p>
-  <h1>artdg.com <span class="nb">옮겨 다시 만들기</span></h1>
-  <p class="lead">지금 운영 중인 종이·미술 재료 쇼핑몰입니다. 그누보드와 영카트로 돌아가던 사이트를 Next.js 정적 사이트로 옮겼습니다. 운영자는 관리자에서 값을 고치고, 발행해야 사이트에 반영됩니다.</p>
-  <p class="note ok">
-    <svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>
-    <span><strong>네이버페이: 연동 완료</strong>
-    결제가 정상 동작합니다.</span>
-  </p>
-  <div class="areas">
-    <span class="k">다룬 영역</span>
-    <ul class="chips">
-      <li>쇼핑몰</li><li>관리자</li><li>데이터 이전</li><li>결제 연동</li><li>검색 노출</li><li>배포와 테스트</li>
-    </ul>
+<section class="page-hero" aria-labelledby="case-h">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html#work">← 포트폴리오로</a></p>
+    <p class="eyebrow">대표 사례 · 쇼핑몰 재구축</p>
+    <h1 id="case-h">artdg.com<br>옮겨 다시 만들기<span class="sq" aria-hidden="true"></span></h1>
+    <p class="sub">지금 운영 중인 종이·미술 재료 쇼핑몰입니다. 그누보드와 영카트로 돌아가던 사이트를 Next.js 정적 사이트로 옮겼습니다. 운영자는 관리자에서 값을 고치고, 발행해야 사이트에 반영됩니다.</p>
+    <p class="badge ok">네이버페이 연동 완료 · 결제 정상 동작</p>
+    <dl class="meta">
+      <div><dt>성격</dt><dd>옮겨서 다시 만든 사이트입니다. 처음부터 만든 것은 아닙니다.</dd></div>
+      <div><dt>규모</dt><dd>커밋 693개, 활동일 25일</dd></div>
+      <div><dt>다룬 영역</dt><dd>쇼핑몰 · 관리자 · 데이터 이전 · 결제 연동 · 검색 노출 · 배포와 테스트</dd></div>
+      <div><dt>링크</dt><dd><a href="https://artdg.com/" rel="noopener">artdg.com 방문</a></dd></div>
+    </dl>
   </div>
-  </div>
-  <svg class="mascot ph-m" role="img" aria-label="따다소프트 마스코트. 눈과 웃는 입이 있는 둥근 터미널 창이 엄지를 들어 올린다." viewBox="0 0 270 220" width="324" height="264"><use href="#m-done"/></svg>
-  </div>
-  <dl class="facts">
-    <div><dt>성격</dt><dd>옮겨서 다시 만든 사이트입니다. 처음부터 만든 것은 아닙니다.</dd></div>
-    <div><dt>공개</dt><dd>운영 중인 쇼핑몰입니다. 화면은 artdg.com에서 볼 수 있습니다.</dd></div>
-    <div><dt>규모</dt><dd>커밋 693개, 활동일 25일</dd></div>
-    <div><dt>링크</dt><dd><a href="https://artdg.com/" rel="noopener">실서비스 보기: artdg.com</a></dd></div>
-  </dl>
-</div>
+</section>
 
-<section class="ch" id="ch1">
+<nav class="toc" aria-label="사례 목차">
+  <div class="wrap">
+    <ol>
+      <li><a href="#ch1">이관과 구조</a></li>
+      <li><a href="#arch">설계 결정</a></li>
+      <li><a href="#ch2">관리자</a></li>
+      <li><a href="#ch3">주문·네이버페이</a></li>
+      <li><a href="#seo">검색</a></li>
+      <li><a href="#ch4">함께 드린 것</a></li>
+      <li><a href="#state">만든 기능</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="sec" id="ch1" aria-labelledby="ch1-h">
   <div class="wrap">
     <div class="split">
-      <div class="side">
-        <div class="label"><b>01</b><span>이관과 구조</span></div>
-        <h2>상품 135개를 새 구조로 옮겼습니다</h2>
-        <p>범위는 옛 상품을 새 구조로 옮기고, 손님이 상품을 찾아 수량을 계산하고 장바구니에 담게 하는 것이었습니다. 상품 데이터는 옛 사이트 DB에서 가져왔습니다.</p>
+      <div>
+        <p class="eyebrow">01 · 이관과 구조</p>
+        <h2 class="h2" id="ch1-h">상품 135개를 새 구조로 옮겼습니다</h2>
+        <p class="muted">범위는 옛 상품을 새 구조로 옮기고, 손님이 상품을 찾아 수량을 계산하고 장바구니에 담게 하는 것이었습니다. 상품 데이터는 옛 사이트 DB에서 가져왔습니다.</p>
         <p class="small">지금은 상품 137개, 분류 37개, 안내 페이지 5개, 묶음 할인 규칙 2종입니다. 상품정보 응답은 52~170ms입니다.</p>
       </div>
       <table class="kv">
@@ -132,51 +86,41 @@
       </table>
     </div>
 
-    <h3 class="sub">공개 화면</h3>
-    <div class="pubs">
-      <div class="gal g3" role="group" aria-label="공개 화면 선택">
-        <input type="radio" name="pub" id="p1" checked aria-label="홈">
-        <input type="radio" name="pub" id="p2" aria-label="분류">
-        <input type="radio" name="pub" id="p3" aria-label="상품">
-        <div class="stage">
-          <figure>
-            <div class="frame"><div class="bar">artdg.com · 홈</div><a href="media/artdg-d-home.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-home.jpg" width="1600" height="1000" alt="artdg.com 데스크톱 홈 화면. 분류 메뉴와 검색창, 분류 바로가기가 보인다." loading="lazy"></a></div>
-            <figcaption>홈 화면입니다. 분류 메뉴와 검색창이 있습니다.</figcaption>
-          </figure>
-          <figure>
-            <div class="frame"><div class="bar">artdg.com · 분류</div><a href="media/artdg-d-category.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-category.jpg" width="1600" height="1000" alt="artdg.com 스케치북 분류 화면. 정렬과 크기 필터가 왼쪽에 있고 상품 목록이 오른쪽에 있다." loading="lazy"></a></div>
-            <figcaption>분류 화면입니다. 정렬과 크기 필터가 있는 상품 목록입니다.</figcaption>
-          </figure>
-          <figure>
-            <div class="frame"><div class="bar">artdg.com · 상품</div><a href="media/artdg-d-product.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-product.jpg" width="1600" height="1000" alt="artdg.com 상품 화면. 상품 사진 옆에 규격별 권당 가격과 박스 가격 목록이 있다." loading="lazy"></a></div>
-            <figcaption>상품 화면입니다. 규격별 권당 가격과 박스 가격을 보여 줍니다.</figcaption>
-          </figure>
-        </div>
-        <div class="thumbs">
-          <label for="p1"><img src="media/t-artdg-d-home.jpg" width="480" height="300" alt="" loading="lazy"><span>홈</span></label>
-          <label for="p2"><img src="media/t-artdg-d-category.jpg" width="480" height="300" alt="" loading="lazy"><span>분류</span></label>
-          <label for="p3"><img src="media/t-artdg-d-product.jpg" width="480" height="300" alt="" loading="lazy"><span>상품</span></label>
-        </div>
-      </div>
-      <div class="pair">
+    <div class="block">
+      <h3 class="h3">공개 화면</h3>
+      <div class="gallery g3">
         <figure>
-          <div class="frame"><div class="bar">모바일 · 홈</div><a href="media/artdg-m-home.jpg" target="_blank" rel="noopener"><img src="media/artdg-m-home.jpg" width="780" height="1688" alt="artdg.com 휴대폰 홈 화면. 상단에 메뉴 아이콘, 아래에 검색창이 있다." loading="lazy"></a></div>
-          <figcaption>휴대폰 홈 화면입니다.</figcaption>
+          <div class="shot"><div class="bar">artdg.com · 홈</div><a href="media/artdg-d-home.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-home.jpg" width="1600" height="1000" alt="artdg.com 데스크톱 홈 화면. 분류 메뉴와 검색창, 분류 바로가기가 보인다." loading="lazy"></a></div>
+          <figcaption>홈 화면입니다. 분류 메뉴와 검색창이 있습니다.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><div class="bar">모바일 · 상품</div><a href="media/artdg-m-product.jpg" target="_blank" rel="noopener"><img src="media/artdg-m-product.jpg" width="780" height="1688" alt="artdg.com 휴대폰 상품 화면. 상품 사진 아래에 규격별 가격 목록이 있다." loading="lazy"></a></div>
-          <figcaption>휴대폰 상품 화면입니다. 규격별 가격 목록이 있습니다.</figcaption>
+          <div class="shot"><div class="bar">artdg.com · 분류</div><a href="media/artdg-d-category.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-category.jpg" width="1600" height="1000" alt="artdg.com 스케치북 분류 화면. 정렬과 크기 필터가 왼쪽에 있고 상품 목록이 오른쪽에 있다." loading="lazy"></a></div>
+          <figcaption>분류 화면입니다. 정렬과 크기 필터가 있는 상품 목록입니다.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><div class="bar">artdg.com · 상품</div><a href="media/artdg-d-product.jpg" target="_blank" rel="noopener"><img src="media/artdg-d-product.jpg" width="1600" height="1000" alt="artdg.com 상품 화면. 상품 사진 옆에 규격별 권당 가격과 박스 가격 목록이 있다." loading="lazy"></a></div>
+          <figcaption>상품 화면입니다. 규격별 권당 가격과 박스 가격을 보여 줍니다.</figcaption>
+        </figure>
+      </div>
+      <div class="mobiles block" style="margin-top:28px">
+        <figure>
+          <a href="media/artdg-m-home.jpg" target="_blank" rel="noopener"><img src="media/artdg-m-home.jpg" width="780" height="1688" alt="artdg.com 휴대폰 홈 화면. 상단에 메뉴 아이콘, 아래에 검색창이 있다." loading="lazy"></a>
+          <figcaption>휴대폰 홈 화면</figcaption>
+        </figure>
+        <figure>
+          <a href="media/artdg-m-product.jpg" target="_blank" rel="noopener"><img src="media/artdg-m-product.jpg" width="780" height="1688" alt="artdg.com 휴대폰 상품 화면. 상품 사진 아래에 규격별 가격 목록이 있다." loading="lazy"></a>
+          <figcaption>휴대폰 상품 화면. 규격별 가격 목록이 있습니다.</figcaption>
         </figure>
       </div>
     </div>
   </div>
 </section>
 
-<section class="ch band alt" id="arch">
+<section class="sec soft" id="arch" aria-labelledby="arch-h">
   <div class="wrap">
-    <div class="label"><b>02</b><span>구조와 설계 결정</span></div>
-    <h2>값을 바꾸는 쪽, 보는 쪽, 주문하는 쪽을 나눴습니다</h2>
-    <p class="arch-lead">지금 사이트가 돌아가는 구조와, 왜 이렇게 나눴는지입니다.</p>
+    <p class="eyebrow">02 · 구조와 설계 결정</p>
+    <h2 class="h2" id="arch-h">값을 바꾸는 쪽, 보는 쪽, 주문하는 쪽을 나눴습니다</h2>
+    <p class="lede">지금 사이트가 돌아가는 구조와, 왜 이렇게 나눴는지입니다.</p>
 
     <div class="lanes" role="group" aria-label="artdg.com 시스템 구조">
       <div class="lane">
@@ -205,61 +149,45 @@
       </div>
     </div>
 
-    <figure class="arch-fig">
-      <img src="media/arch-safeguards.svg" width="1600" height="900" loading="lazy" alt="값을 바꾸는 절차: 운영자 입력, 가격 기준 검사, 초안 저장, 발행, 사이트 반영. 모든 변경에 감사 기록이 남습니다.">
-      <figcaption class="small">값을 바꾸는 절차와 안전장치. 저장은 초안이고, 발행해야 사이트에 반영됩니다.</figcaption>
-    </figure>
-    <figure class="arch-fig">
-      <img src="media/arch-principles.svg" width="1600" height="900" loading="lazy" alt="설계 원칙 네 가지: 경계를 나눕니다, 되돌릴 수 있게 만듭니다, 두 번 와도 한 번만, 동작을 테스트로 고정합니다.">
-      <figcaption class="small">설계 원칙 네 가지. 1번과 2번은 비공개로 만든 일이고, 3번과 4번은 artdg.com에서 볼 수 있습니다.</figcaption>
-    </figure>
+    <div class="figs">
+      <figure>
+        <img src="media/arch-safeguards.svg" width="1600" height="900" loading="lazy" alt="값을 바꾸는 절차: 운영자 입력, 가격 기준 검사, 초안 저장, 발행, 사이트 반영. 모든 변경에 감사 기록이 남습니다.">
+        <figcaption>값을 바꾸는 절차와 안전장치. 저장은 초안이고, 발행해야 사이트에 반영됩니다.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/arch-principles.svg" width="1600" height="900" loading="lazy" alt="설계 원칙 네 가지: 경계를 나눕니다, 되돌릴 수 있게 만듭니다, 두 번 와도 한 번만, 동작을 테스트로 고정합니다.">
+        <figcaption>설계 원칙 네 가지. 1번과 2번은 비공개로 만든 일이고, 3번과 4번은 artdg.com에서 볼 수 있습니다.</figcaption>
+      </figure>
+    </div>
 
     <ol class="decisions">
-      <li>
-        <h3>공개 화면과 주문 처리를 나눴습니다</h3>
-        <p>화면은 정적 파일이라 빠르고, 문제가 나도 화면 전체로 번지지 않습니다. 주문 API가 없으면 구매는 닫힌 채로 있습니다. 실패해도 잘못 열리지 않는 쪽으로 기울였습니다.</p>
-      </li>
-      <li>
-        <h3>관리자는 한 겹 더 막았습니다</h3>
-        <p>접근 제한 뒤에 두고, 서버에서도 토큰을 다시 검증합니다. 주문 접수를 한 번에 끄는 스위치가 있습니다.</p>
-      </li>
-      <li>
-        <h3>값을 바꾸는 절차를 남겼습니다</h3>
-        <p>저장은 초안이고, 발행해야 사이트에 반영됩니다. 변경 이력이 남고, 두 곳에서 동시에 고치면 한쪽이 덮어쓰지 못하게 버전으로 막습니다.</p>
-      </li>
-      <li>
-        <h3>가격 기준을 한 곳에 뒀습니다</h3>
-        <p>팔지 말지 정하는 곳, 관리자 입력, 주문 데이터가 같은 하한을 씁니다. 원본가의 50% 아래로는 내리지 않고, 한 번에 깎는 폭은 25%까지입니다. 화면마다 기준이 달라져 가격이 어긋나는 일을 막으려고입니다.</p>
-      </li>
-      <li>
-        <h3>중복 주문을 막았습니다</h3>
-        <p>같은 구매에는 같은 키를 붙입니다. 탭이 여러 개여도 등록은 한 번에 하나씩입니다. 결과가 애매하면 다시 넣지 않고, 확인해 달라고 안내합니다.</p>
-      </li>
-      <li>
-        <h3>배포 실수를 먼저 막았습니다</h3>
-        <p>코드가 뒤처졌거나 커밋하지 않은 변경이 있으면 배포가 시작되지 않습니다. 단위 테스트, 계약 테스트, 화면을 눌러 보는 테스트, 운영 문서가 같이 있습니다.</p>
-      </li>
+      <li><h3>공개 화면과 주문 처리를 나눴습니다</h3><p>화면은 정적 파일이라 빠르고, 문제가 나도 화면 전체로 번지지 않습니다. 주문 API가 없으면 구매는 닫힌 채로 있습니다. 실패해도 잘못 열리지 않는 쪽으로 기울였습니다.</p></li>
+      <li><h3>관리자는 한 겹 더 막았습니다</h3><p>접근 제한 뒤에 두고, 서버에서도 토큰을 다시 검증합니다. 주문 접수를 한 번에 끄는 스위치가 있습니다.</p></li>
+      <li><h3>값을 바꾸는 절차를 남겼습니다</h3><p>저장은 초안이고, 발행해야 사이트에 반영됩니다. 변경 이력이 남고, 두 곳에서 동시에 고치면 한쪽이 덮어쓰지 못하게 버전으로 막습니다.</p></li>
+      <li><h3>가격 기준을 한 곳에 뒀습니다</h3><p>팔지 말지 정하는 곳, 관리자 입력, 주문 데이터가 같은 하한을 씁니다. 원본가의 50% 아래로는 내리지 않고, 한 번에 깎는 폭은 25%까지입니다.</p></li>
+      <li><h3>중복 주문을 막았습니다</h3><p>같은 구매에는 같은 키를 붙입니다. 탭이 여러 개여도 등록은 한 번에 하나씩입니다. 결과가 애매하면 다시 넣지 않고, 확인해 달라고 안내합니다.</p></li>
+      <li><h3>배포 실수를 먼저 막았습니다</h3><p>코드가 뒤처졌거나 커밋하지 않은 변경이 있으면 배포가 시작되지 않습니다. 단위 테스트, 계약 테스트, 화면을 눌러 보는 테스트, 운영 문서가 같이 있습니다.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="ch" id="ch2">
+<section class="sec" id="ch2" aria-labelledby="ch2-h">
   <div class="wrap">
     <div class="split">
-      <div class="side">
-        <div class="label"><b>03</b><span>관리자와 안전장치</span></div>
-        <h2>운영자가 관리자에서 값을 고칩니다</h2>
-        <p>상품과 규칙을 여기서 고칩니다. 저장만 하면 초안이고, 발행해야 손님 화면에 나갑니다. 발행할 때마다 기록이 남습니다.</p>
+      <div>
+        <p class="eyebrow">03 · 관리자와 안전장치</p>
+        <h2 class="h2" id="ch2-h">운영자가 관리자에서 값을 고칩니다</h2>
+        <p class="muted">상품과 규칙을 여기서 고칩니다. 저장만 하면 초안이고, 발행해야 손님 화면에 나갑니다. 발행할 때마다 기록이 남습니다.</p>
       </div>
       <div>
-        <h3>관리자 화면 범위</h3>
-        <p class="muted t">상품·옵션, 카테고리, 모음, 판매 기준, 구매 규칙, 묶음 할인, 배송, 안내·법적 표기, 사업자 정보, 페이지·옛 주소 보내기, 발행 대기, 변경 이력, 연결 점검, 시스템 상태.</p>
-                <p class="small t">이 목록은 코드를 보고 확인했습니다. 아래 영상과 화면 5장은 운영 화면을 직접 열었고, 나머지는 눌러 보지 않았습니다.</p>
+        <h3 class="h3">관리자 화면 범위</h3>
+        <p>상품·옵션, 카테고리, 모음, 판매 기준, 구매 규칙, 묶음 할인, 배송, 안내·법적 표기, 사업자 정보, 페이지·옛 주소 보내기, 발행 대기, 변경 이력, 연결 점검, 시스템 상태.</p>
+        <p class="small">이 목록은 코드를 보고 확인했습니다. 아래 영상과 화면 5장은 운영 화면을 직접 열어 읽기만 하고 촬영했습니다.</p>
       </div>
     </div>
 
-    <figure class="video">
-      <div class="frame">
+    <figure class="block">
+      <div class="shot">
         <div class="bar">관리자 둘러보기 · 35초 · 소리 없음</div>
         <video controls preload="none" playsinline muted width="1280" height="720" poster="media/admin-tour-poster.jpg">
           <source src="media/admin-tour.mp4" type="video/mp4">
@@ -269,54 +197,39 @@
       <figcaption>2026-11-04에 운영 관리자 화면을 직접 열어 녹화했습니다. 클릭은 왼쪽 메뉴 이동뿐이고 값은 바꾸지 않았습니다. 구간: 상품·옵션 목록 → 구매 규칙 → 묶음 할인 → 배송 → 분류.</figcaption>
     </figure>
 
-    <div class="gal-head">
-      <h3>관리자 화면 5종</h3>
-      <p class="small">2026-11-04에 운영 관리자 화면을 직접 열어 촬영했습니다. 읽기만 했고 값은 바꾸지 않았습니다.</p>
-    </div>
-    <div class="gal" role="group" aria-label="관리자 화면 선택">
-      <input type="radio" name="admin" id="a1" checked aria-label="상품·옵션">
-      <input type="radio" name="admin" id="a2" aria-label="구매 규칙">
-      <input type="radio" name="admin" id="a3" aria-label="묶음 할인">
-      <input type="radio" name="admin" id="a4" aria-label="배송">
-      <input type="radio" name="admin" id="a5" aria-label="분류">
-      <div class="stage">
+    <div class="block">
+      <h3 class="h3">관리자 화면 5종</h3>
+      <div class="gallery">
         <figure>
-          <div class="frame"><div class="bar">관리자 · 상품·옵션 · 읽기만 함</div><a href="media/admin-products.jpg" target="_blank" rel="noopener"><img src="media/admin-products.jpg" width="1600" height="900" alt="관리자 상품·옵션 화면. 상품명 검색창, 판매 상태별 개수, 상품 목록 표가 보인다." loading="lazy"></a></div>
-          <figcaption>상품·옵션 화면입니다. 상품명이나 id로 검색하고 판매 상태별로 걸러 봅니다.</figcaption>
+          <div class="shot"><div class="bar">관리자 · 상품·옵션</div><a href="media/admin-products.jpg" target="_blank" rel="noopener"><img src="media/admin-products.jpg" width="1600" height="900" alt="관리자 상품·옵션 화면. 상품명 검색창, 판매 상태별 개수, 상품 목록 표가 보인다." loading="lazy"></a></div>
+          <figcaption>상품·옵션. 상품명이나 id로 검색하고 판매 상태별로 걸러 봅니다.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><div class="bar">관리자 · 구매 규칙 · 읽기만 함</div><a href="media/admin-purchase-rules.jpg" target="_blank" rel="noopener"><img src="media/admin-purchase-rules.jpg" width="1600" height="900" alt="관리자 구매 규칙 화면. 기본 최소 수량과 주문 단위, 적용 결과 미리보기 표가 보인다." loading="lazy"></a></div>
-          <figcaption>구매 규칙 화면입니다. 최소 수량과 주문 단위를 정하고 적용 결과를 미리 봅니다.</figcaption>
+          <div class="shot"><div class="bar">관리자 · 구매 규칙</div><a href="media/admin-purchase-rules.jpg" target="_blank" rel="noopener"><img src="media/admin-purchase-rules.jpg" width="1600" height="900" alt="관리자 구매 규칙 화면. 기본 최소 수량과 주문 단위, 적용 결과 미리보기 표가 보인다." loading="lazy"></a></div>
+          <figcaption>구매 규칙. 최소 수량과 주문 단위를 정하고 적용 결과를 미리 봅니다.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><div class="bar">관리자 · 묶음 할인 · 읽기만 함</div><a href="media/admin-bundle-discount.jpg" target="_blank" rel="noopener"><img src="media/admin-bundle-discount.jpg" width="1600" height="900" alt="관리자 묶음 할인 화면. 묶음 수별 할인율 표와 실제 적용 결과 표가 나란히 있다." loading="lazy"></a></div>
-          <figcaption>묶음 할인 화면입니다. 많이 살수록 개당 가격이 내려가는 단계를 정하고, 옆 표에서 적용 결과를 봅니다.</figcaption>
+          <div class="shot"><div class="bar">관리자 · 묶음 할인</div><a href="media/admin-bundle-discount.jpg" target="_blank" rel="noopener"><img src="media/admin-bundle-discount.jpg" width="1600" height="900" alt="관리자 묶음 할인 화면. 묶음 수별 할인율 표와 실제 적용 결과 표가 나란히 있다." loading="lazy"></a></div>
+          <figcaption>묶음 할인. 많이 살수록 개당 가격이 내려가는 단계를 정하고, 옆 표에서 적용 결과를 봅니다.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><div class="bar">관리자 · 배송 · 읽기만 함</div><a href="media/admin-shipping.jpg" target="_blank" rel="noopener"><img src="media/admin-shipping.jpg" width="1600" height="900" alt="관리자 배송 화면. 박스당 배송비와 무료 배송 기준 금액 등을 입력하는 양식이 보인다." loading="lazy"></a></div>
-          <figcaption>배송 화면입니다. 박스당 배송비와 무료 배송 기준 금액 같은 값을 입력하는 양식입니다.</figcaption>
+          <div class="shot"><div class="bar">관리자 · 배송</div><a href="media/admin-shipping.jpg" target="_blank" rel="noopener"><img src="media/admin-shipping.jpg" width="1600" height="900" alt="관리자 배송 화면. 박스당 배송비와 무료 배송 기준 금액 등을 입력하는 양식이 보인다." loading="lazy"></a></div>
+          <figcaption>배송. 박스당 배송비와 무료 배송 기준 금액 같은 값을 입력합니다.</figcaption>
         </figure>
         <figure>
-          <div class="frame"><div class="bar">관리자 · 분류 · 읽기만 함</div><a href="media/admin-categories.jpg" target="_blank" rel="noopener"><img src="media/admin-categories.jpg" width="1600" height="900" alt="관리자 분류 화면. 분류 ID, 분류명, 상품 개수, 사이트 표시명, 발행 상태가 표로 보인다." loading="lazy"></a></div>
-          <figcaption>분류 화면입니다. 전체 37개 분류의 상품 수와 사이트 표시명, 발행 상태를 한 표로 봅니다.</figcaption>
+          <div class="shot"><div class="bar">관리자 · 분류</div><a href="media/admin-categories.jpg" target="_blank" rel="noopener"><img src="media/admin-categories.jpg" width="1600" height="900" alt="관리자 분류 화면. 분류 ID, 분류명, 상품 개수, 사이트 표시명, 발행 상태가 표로 보인다." loading="lazy"></a></div>
+          <figcaption>분류. 전체 37개 분류의 상품 수와 사이트 표시명, 발행 상태를 한 표로 봅니다.</figcaption>
         </figure>
-      </div>
-      <div class="thumbs">
-        <label for="a1"><img src="media/t-admin-products.jpg" width="480" height="270" alt="" loading="lazy"><span>상품·옵션</span></label>
-        <label for="a2"><img src="media/t-admin-purchase-rules.jpg" width="480" height="270" alt="" loading="lazy"><span>구매 규칙</span></label>
-        <label for="a3"><img src="media/t-admin-bundle-discount.jpg" width="480" height="270" alt="" loading="lazy"><span>묶음 할인</span></label>
-        <label for="a4"><img src="media/t-admin-shipping.jpg" width="480" height="270" alt="" loading="lazy"><span>배송</span></label>
-        <label for="a5"><img src="media/t-admin-categories.jpg" width="480" height="270" alt="" loading="lazy"><span>분류</span></label>
       </div>
     </div>
 
-    <div class="split mt4">
-      <div class="side">
-        <h3>안전장치</h3>
-        <p class="small">값을 잘못 바꿔도 운영 화면에 바로 반영되지 않게 막는 장치입니다.</p>
+    <div class="split block">
+      <div>
+        <h3 class="h3">안전장치</h3>
+        <p class="muted">값을 잘못 바꿔도 운영 화면에 바로 반영되지 않게 막는 장치입니다.</p>
       </div>
       <table class="kv">
-        <caption>안전장치</caption>
+        <caption>안전장치와 막는 것</caption>
         <thead><tr><th scope="col">장치</th><th scope="col">막는 것</th></tr></thead>
         <tbody>
           <tr><th scope="row">가격 인하 1회 25% 이내</th><td>한 번에 가격을 크게 내리는 입력 실수</td></tr>
@@ -331,25 +244,23 @@
   </div>
 </section>
 
-<section class="ch band alt" id="ch3">
+<section class="sec soft" id="ch3" aria-labelledby="ch3-h">
   <div class="wrap">
     <div class="split">
-      <div class="side">
-        <div class="label"><b>04</b><span>주문과 네이버페이</span></div>
-        <h2>네이버페이로 결제합니다</h2>
-      </div>
       <div>
-        <p class="state ok"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg><strong>연동 완료</strong></p>
-        <p class="t">네이버페이 결제가 연동되어 정상 동작합니다. 장바구니에서 버튼을 누르면 서버가 가격을 다시 계산해 주문을 등록하고, 네이버페이 주문서가 열립니다.</p>
+        <p class="eyebrow">04 · 주문과 네이버페이</p>
+        <h2 class="h2" id="ch3-h">네이버페이로 결제합니다</h2>
+        <p class="badge ok">연동 완료 · 정상 동작</p>
       </div>
+      <p class="lede" style="margin:0">네이버페이 결제가 연동되어 정상 동작합니다. 장바구니에서 버튼을 누르면 서버가 가격을 다시 계산해 주문을 등록하고, 네이버페이 주문서가 열립니다.</p>
     </div>
 
-    <figure class="arch-fig">
+    <figure class="figs">
       <a href="media/npay-flow.svg" target="_blank" rel="noopener"><img src="media/npay-flow.svg" width="1600" height="900" loading="lazy" alt="네이버페이 주문 등록 흐름: 장바구니, 네이버페이 버튼, 서버 검사, 주문 등록, 결과 확인. 등록 성공이면 네이버페이 주문서를 열고, 거절이면 안내를 보여 주고, 결과 불명이면 자동으로 다시 등록하지 않습니다."></a>
-      <figcaption class="small">주문 등록 흐름입니다. 버튼을 누른 뒤 네이버페이 주문서가 열릴 때까지의 순서입니다.</figcaption>
+      <figcaption>주문 등록 흐름. 버튼을 누른 뒤 네이버페이 주문서가 열릴 때까지의 순서입니다.</figcaption>
     </figure>
 
-    <table class="kv">
+    <table class="kv block">
       <caption>주문 등록 단계</caption>
       <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
       <tbody>
@@ -364,101 +275,109 @@
   </div>
 </section>
 
-<section class="ch" id="seo">
-  <div class="wrap">
-    <div class="split">
-      <div class="side">
-        <div class="label"><b>05</b><span>검색과 옛 주소</span></div>
-        <h2>검색에 잡히게 하고, 옛 주소를 살렸습니다</h2>
-        <p>사이트를 옮기면 검색 결과에 남은 옛 주소가 끊깁니다. 옛 주소를 새 주소로 보내고, 검색 엔진이 읽는 자료를 갖췄습니다.</p>
-      </div>
-      <table class="kv">
-        <caption>검색과 주소</caption>
-        <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">구조화 데이터</th><td>홈에는 회사 정보를, 상품 화면에는 상품과 가격 범위 정보를 넣었습니다.</td></tr>
-          <tr><th scope="row">sitemap.xml</th><td>상품, 분류, 안내 페이지 주소 183개를 빌드할 때 만듭니다. robots.txt가 이 주소를 알려 줍니다.</td></tr>
-          <tr><th scope="row">옛 주소 301</th><td>그누보드와 영카트 시절의 상품, 분류, 안내 주소를 새 주소로 보냅니다.</td></tr>
-          <tr><th scope="row">가격비교 상품 피드</th><td>네이버쇼핑 가격비교 형식의 상품 목록 파일을 사이트가 직접 내보냅니다.</td></tr>
-          <tr><th scope="row">방문과 전환 측정</th><td>GA4와 네이버 전환 이벤트를 달았습니다. 관리자 접속은 측정에서 뺍니다.</td></tr>
-          <tr><th scope="row">부가세 표기</th><td>상품 상세와 장바구니에 부가세 포함 표기를 넣었습니다.</td></tr>
-        </tbody>
-      </table>
+<section class="sec" id="seo" aria-labelledby="seo-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">05 · 검색과 옛 주소</p>
+      <h2 class="h2" id="seo-h">검색에 잡히게 하고, 옛 주소를 살렸습니다</h2>
+      <p class="muted">사이트를 옮기면 검색 결과에 남은 옛 주소가 끊깁니다. 옛 주소를 새 주소로 보내고, 검색 엔진이 읽는 자료를 갖췄습니다.</p>
     </div>
-  </div>
-</section>
-
-<section class="ch band alt" id="ch4">
-  <div class="wrap">
-    <div class="split">
-      <div class="side">
-        <div class="label"><b>06</b><span>함께 드린 것</span></div>
-        <h2>테스트와 운영 문서를 갖췄습니다</h2>
-      </div>
-      <div>
-        <p class="t">소스와 디자인은 다시 쓸 수 있습니다. 고객에게 소스 전체를 넘기는지는 계약마다 정합니다.</p>
-        <ul class="checks">
-          <li>자동 테스트는 80개 파일에 587개입니다. 화면을 눌러 보는 테스트는 58개입니다.</li>
-          <li>테스트는 주문이 두 번 등록되지 않는지, 품절과 최소 수량을 지키는지, 관리자 인증이 막히는지를 봅니다.</li>
-          <li>코드가 뒤처졌거나 커밋하지 않은 변경이 있으면 배포가 시작되지 않습니다.</li>
-          <li>배포는 사진 검사, 가격 구조 검사, 빌드, DB 변경 적용, 업로드, 배포 뒤 일치 검사 순서로 한 번에 돕니다.</li>
-          <li>배포 방법과 관리자 매뉴얼을 운영 문서로 남겼습니다.</li>
-        </ul>
-        <p><a href="#state">만든 기능 보기</a> · <a href="index.html#process">함께 드린 것 보기</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ch" id="state">
-  <div class="wrap">
-    <div class="split">
-      <div class="side">
-        <div class="label"><b>07</b><span>구현 상태</span></div>
-        <h2>만든 기능</h2>
-        <p>이 사례에 들어 있는 기능입니다.</p>
-        <div class="legend">
-          <span class="done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg><span class="fg">구현</span><b>12</b></span>
-        </div>
-      </div>
-      <table>
-      <caption>artdg.com 기능별 구현 상태</caption>
-      <thead>
-        <tr><th scope="col">기능</th><th scope="col">상태</th><th scope="col">비고</th></tr>
-      </thead>
+    <table class="kv">
+      <caption>검색과 주소</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
       <tbody>
-        <tr><th scope="row">상품 카탈로그·검색·분류</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">규격·가격·묶음 단위 표시</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">수량 계산과 장바구니</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">관리자 상품·옵션·가격 관리</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">묶음 할인·배송·구매 규칙 설정</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">변경 이력·감사 기록</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">정적 배포와 자동 테스트</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">박스 단가표와 인쇄</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">구조화 데이터·sitemap·옛 주소 301</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">가격비교 상품 피드</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr><th scope="row">방문과 전환 측정</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt"></td></tr>
-        <tr class="hl"><th scope="row">네이버페이 결제</th><td class="st done"><svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>구현</td><td class="nt">연동되어 정상 동작합니다.</td></tr>
+        <tr><th scope="row">구조화 데이터</th><td>홈에는 회사 정보를, 상품 화면에는 상품과 가격 범위 정보를 넣었습니다.</td></tr>
+        <tr><th scope="row">sitemap.xml</th><td>상품, 분류, 안내 페이지 주소 183개를 빌드할 때 만듭니다. robots.txt가 이 주소를 알려 줍니다.</td></tr>
+        <tr><th scope="row">옛 주소 301</th><td>그누보드와 영카트 시절의 상품, 분류, 안내 주소를 새 주소로 보냅니다.</td></tr>
+        <tr><th scope="row">가격비교 상품 피드</th><td>네이버쇼핑 가격비교 형식의 상품 목록 파일을 사이트가 직접 내보냅니다.</td></tr>
+        <tr><th scope="row">방문과 전환 측정</th><td>GA4와 네이버 전환 이벤트를 달았습니다. 관리자 접속은 측정에서 뺍니다.</td></tr>
+        <tr><th scope="row">부가세 표기</th><td>상품 상세와 장바구니에 부가세 포함 표기를 넣었습니다.</td></tr>
       </tbody>
     </table>
-    </div>
   </div>
 </section>
 
-<section class="contact">
+<section class="sec soft" id="ch4" aria-labelledby="ch4-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">06 · 함께 드린 것</p>
+      <h2 class="h2" id="ch4-h">테스트와 운영 문서를 갖췄습니다</h2>
+      <p class="muted">소스와 디자인은 다시 쓸 수 있습니다. 고객에게 소스 전체를 넘기는지는 계약마다 정합니다.</p>
+    </div>
+    <ul class="checks" style="margin:0">
+      <li>자동 테스트는 80개 파일에 587개입니다. 화면을 눌러 보는 테스트는 58개입니다.</li>
+      <li>테스트는 주문이 두 번 등록되지 않는지, 품절과 최소 수량을 지키는지, 관리자 인증이 막히는지를 봅니다.</li>
+      <li>코드가 뒤처졌거나 커밋하지 않은 변경이 있으면 배포가 시작되지 않습니다.</li>
+      <li>배포는 사진 검사, 가격 구조 검사, 빌드, DB 변경 적용, 업로드, 배포 뒤 일치 검사 순서로 한 번에 돕니다.</li>
+      <li>배포 방법과 관리자 매뉴얼을 운영 문서로 남겼습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="state" aria-labelledby="state-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">07 · 만든 기능</p>
+      <h2 class="h2" id="state-h">이 사례에 들어 있는 기능 12가지</h2>
+      <p class="muted">모두 지금 운영 중인 artdg.com에서 동작합니다.</p>
+    </div>
+    <ul class="feature-list">
+      <li>상품 카탈로그·검색·분류</li>
+      <li>규격·가격·묶음 단위 표시</li>
+      <li>수량 계산과 장바구니</li>
+      <li>네이버페이 결제<small>연동되어 정상 동작합니다</small></li>
+      <li>관리자 상품·옵션·가격 관리</li>
+      <li>묶음 할인·배송·구매 규칙 설정</li>
+      <li>변경 이력·감사 기록</li>
+      <li>정적 배포와 자동 테스트</li>
+      <li>박스 단가표와 인쇄</li>
+      <li>구조화 데이터·sitemap·옛 주소 301</li>
+      <li>가격비교 상품 피드</li>
+      <li>방문과 전환 측정</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h">
   <div class="wrap">
-    <div class="label"><span>문의</span></div>
-    <a class="mail-big" href="mailto:ddadasoft@gmail.com">ddadasoft@gmail.com</a>
-    <p class="t muted">만들려는 것을 메일로 알려 주세요. 원격으로, 범위와 결과물을 정해 두고 진행합니다.</p>
+    <div>
+      <h2 id="cta-h">비슷한 쇼핑몰이나 관리자가 필요하신가요?</h2>
+      <p>현재 상황과 원하는 결과를 보내 주시면 범위와 일정, 금액을 정리해 견적으로 답합니다.</p>
+    </div>
+    <p class="btns">
+      <a class="btn lg" href="index.html#quote">견적 안내 보기</a>
+      <a class="btn lg line" href="mailto:ddadasoft@gmail.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%9D%B4%EB%A6%84">ddadasoft@gmail.com</a>
+    </p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <svg class="mascot foot-m" aria-hidden="true" focusable="false" viewBox="0 0 270 220" width="66" height="54"><use href="#m-done"/></svg>
-    <p>따다소프트 · 100% 원격 · 프로젝트 단위 도급 · <a href="https://devpyo.github.io/privacy/" rel="noopener">개인정보 처리방침</a></p>
+  <div class="wrap">
+    <div class="sig">
+      <img src="brand/signature-en-white.svg" width="165" height="28" alt="ddadasoft">
+      <p>따다소프트 · 100% 원격 · 프로젝트 단위 개발</p>
+      <p><a href="mailto:ddadasoft@gmail.com">ddadasoft@gmail.com</a></p>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="fh">사례</p>
+        <ul>
+          <li><a href="case-artdg.html">artdg.com 재구축</a></li>
+          <li><a href="https://apps.apple.com/kr/app/%EB%94%94%EB%8D%B0%EC%9D%B4-%EB%B7%B0/id6808847194" rel="noopener">디데이 뷰</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">안내</p>
+        <ul>
+          <li><a href="index.html#services">크몽 서비스</a></li>
+          <li><a href="index.html#quote">견적 안내</a></li>
+          <li><a href="https://devpyo.github.io/privacy/" rel="noopener">개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 따다소프트</p>
   </div>
 </footer>
 </body>
