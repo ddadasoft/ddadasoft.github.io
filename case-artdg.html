@@ -5,30 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>artdg.com 쇼핑몰 재구축 사례 | 따다소프트</title>
 <meta name="description" content="artdg.com 사례. 그누보드와 영카트 쇼핑몰을 Next.js 정적 사이트와 Cloudflare Workers, D1 관리자로 옮겨 다시 만든 일입니다. 네이버페이 연동 완료, 관리자 화면과 안전장치, 검색 노출까지 정리했습니다.">
+<link rel="canonical" href="https://ddadasoft.com/case-artdg.html">
 <meta name="theme-color" content="#121418">
 <meta property="og:type" content="article">
 <meta property="og:title" content="artdg.com 쇼핑몰 재구축 사례 | 따다소프트">
 <meta property="og:description" content="운영 중인 쇼핑몰을 옮겨 다시 만들고, 네이버페이 연동과 관리자를 갖춘 사례입니다.">
 <meta property="og:url" content="https://ddadasoft.com/case-artdg.html">
+<meta property="og:site_name" content="따다소프트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ddadasoft.com/og-artdg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="artdg.com 쇼핑몰 재구축 사례: 상품 135개 이관, 네이버페이 연동 완료, 운영자 관리자">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261203-2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="style.css?v=20261204-2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"따다소프트","item":"https://ddadasoft.com/"},
+{"@type":"ListItem","position":2,"name":"artdg.com 쇼핑몰 재구축 사례","item":"https://ddadasoft.com/case-artdg.html"}]}
+</script>
 <style>html{scroll-padding-top:128px}</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="따다소프트 홈"><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"></a>
-    <nav aria-label="사이트 이동">
-      <a href="index.html#work">사례</a>
-      <a href="index.html#services">서비스</a>
-      <a href="index.html#process">진행 방식</a>
-      <a href="index.html#team">팀</a>
-      <a href="index.html#quote">견적 안내</a>
+    <a class="brand" href="./" aria-label="따다소프트 홈"><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"></a>
+    <nav class="nav" aria-label="사이트 이동">
+      <a href="./#work">사례</a>
+      <a href="projects.html">프로젝트</a>
+      <a href="./#services">서비스</a>
+      <a href="./#process">진행 방식</a>
+      <a href="./#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn" href="index.html#quote">견적 요청</a>
+    <a class="btn" href="./#quote">견적 요청</a>
+    <details class="menu">
+      <summary aria-label="메뉴 열기"><span class="bars" aria-hidden="true"></span></summary>
+      <nav aria-label="모바일 메뉴">
+        <a href="./#work">사례</a>
+        <a href="projects.html">프로젝트</a>
+        <a href="./#services">서비스</a>
+        <a href="./#process">진행 방식</a>
+        <a href="./#team">팀</a>
+        <a href="./#faq">자주 묻는 질문</a>
+        <a href="./#quote">견적 안내</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -36,7 +65,7 @@
 
 <section class="page-hero" aria-labelledby="case-h">
   <div class="wrap">
-    <p class="crumb"><a href="index.html#work">← 포트폴리오로</a></p>
+    <p class="crumb"><a href="./#work">← 포트폴리오로</a></p>
     <p class="eyebrow">대표 사례 · 쇼핑몰 재구축</p>
     <h1 id="case-h">artdg.com<br>옮겨 다시 만들기<span class="sq" aria-hidden="true"></span></h1>
     <p class="sub">지금 운영 중인 종이·미술 재료 쇼핑몰입니다. 그누보드와 영카트로 돌아가던 사이트를 Next.js 정적 사이트로 옮겼습니다. 운영자는 관리자에서 값을 고치고, 발행해야 사이트에 반영됩니다.</p>
@@ -47,6 +76,16 @@
       <div><dt>다룬 영역</dt><dd>쇼핑몰 · 관리자 · 데이터 이전 · 결제 연동 · 검색 노출 · 배포와 테스트</dd></div>
       <div><dt>링크</dt><dd><a href="https://artdg.com/" rel="noopener">artdg.com 방문</a></dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="sec tight" aria-label="사례 요약">
+  <div class="wrap">
+    <ol class="story" style="margin:0">
+      <li><p class="k">과제</p><p>옛 사이트의 상품 135개와 분류를 새 구조로 옮기고, 운영자가 가격과 구매 규칙을 관리자에서 직접 고칠 수 있게 하는 일이었습니다.</p></li>
+      <li><p class="k">한 일</p><p>Next.js 정적 사이트, Cloudflare Workers·D1 위의 관리자와 주문 API, 네이버페이 연동, 옛 주소 301과 검색용 자료를 만들었습니다.</p></li>
+      <li><p class="k">지금</p><p>운영 중입니다. 네이버페이 결제가 연동되어 정상 동작하고, 상품정보 응답은 52~170ms입니다.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -345,7 +384,7 @@
       <p>현재 상황과 원하는 결과를 보내 주시면 범위와 일정, 금액을 정리해 견적으로 답합니다.</p>
     </div>
     <p class="btns">
-      <a class="btn lg" href="index.html#quote">견적 안내 보기</a>
+      <a class="btn lg" href="./#quote">견적 안내 보기</a>
       <a class="btn lg line" href="mailto:dy@ddadasoft.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%9D%B4%EB%A6%84">dy@ddadasoft.com</a>
     </p>
   </div>
@@ -365,14 +404,15 @@
         <p class="fh">사례</p>
         <ul>
           <li><a href="case-artdg.html">artdg.com 재구축</a></li>
+          <li><a href="projects.html">비공개 프로젝트</a></li>
           <li><a href="https://apps.apple.com/kr/app/%EB%94%94%EB%8D%B0%EC%9D%B4-%EB%B7%B0/id6808847194" rel="noopener">디데이 뷰</a></li>
         </ul>
       </div>
       <div>
         <p class="fh">안내</p>
         <ul>
-          <li><a href="index.html#services">크몽 서비스</a></li>
-          <li><a href="index.html#quote">견적 안내</a></li>
+          <li><a href="./#services">크몽 서비스</a></li>
+          <li><a href="./#quote">견적 안내</a></li>
           <li><a href="https://devpyo.github.io/privacy/" rel="noopener">개인정보 처리방침</a></li>
         </ul>
       </div>
@@ -380,5 +420,6 @@
     <p class="copy">© 2026 따다소프트</p>
   </div>
 </footer>
+<script src="site.js?v=20261204-1" defer></script>
 </body>
 </html>
