@@ -87,31 +87,18 @@
 
   /* ───── 그리기 도구 ───── */
   function painter(type, sel, focus) {
-    var ghost = {}, drawn = [];
-    // 아직 안 넣은 항목을 가리키면, 함께 필요한 항목까지 점선으로 보여 준다.
-    (function reach(id) {
-      var it = id && find(type.items, id);
-      if (!it || sel[id]) return;
-      ghost[id] = true;
-      (it.need || []).forEach(reach);
-    })(focus);
+    var drawn = [];
 
     var p = {
       y: 0, out: '',
-      on: function (id) { return !!(sel[id] || ghost[id]); },
-      qty: function (id) { return sel[id] || (ghost[id] ? 1 : 0); },
+      on: function (id) { return !!sel[id]; },
+      qty: function (id) { return sel[id] || 0; },
       // 기능 한 조각. box: [x, y, w, h]
       part: function (id, box, inner) {
         if (!p.on(id)) return '';
         if (drawn.indexOf(id) === -1) drawn.push(id);
-        var cls = 'pv-part' + (ghost[id] ? ' is-ghost' : '') + (id === focus ? ' is-hl' : '');
-        var s = '<g class="' + cls + '" data-feat="' + id + '">' + inner +
-          R(box[0] - 3, box[1] - 3, box[2] + 6, box[3] + 6, 'pv-mark', 8);
-        if (ghost[id] && id === focus) {
-          var tx = Math.min(box[0] + box[2] + 3, W - 4);
-          s += R(tx - 62, box[1] - 10, 62, 16, 'pv-tag', 8) + T(tx - 31, box[1] + 1.5, '넣으면 여기', 'k-xs k-on-red', 'middle');
-        }
-        return s + '</g>';
+        return '<g class="pv-part' + (id === focus ? ' is-hl' : '') + '" data-feat="' + id + '">' + inner +
+          R(box[0] - 3, box[1] - 3, box[2] + 6, box[3] + 6, 'pv-mark', 8) + '</g>';
       },
       // 위에서 아래로 쌓는 칸
       block: function (id, h, draw) {
@@ -632,7 +619,7 @@
     auto: [autoFlow, autoScreen]
   };
 
-  // view: 0 또는 1, focus: 가리키는 항목 id(없으면 null)
+  // view: 0 또는 1, focus: 빨간 테두리로 표시할 항목 id(없으면 null)
   function render(type, view, sel, focus) {
     var p = painter(type, sel, focus);
     DRAW[type.id][view](p, sel);
@@ -659,7 +646,8 @@
   var list = document.getElementById('features');
   if (!panel || !list) return;
 
-  var type = null, sel = null, view = 0, focus = null, ignore = null, opener = null;
+  // lost: 방금 뺀 항목 { id, sel: 빼기 전 선택 }
+  var type = null, sel = null, view = 0, focus = null, lost = null, opener = null;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -684,7 +672,7 @@
   var tabButtons = [0, 1].map(function (v) {
     var b = el('button');
     b.type = 'button';
-    b.addEventListener('click', function () { view = v; draw(); body.scrollTop = 0; });
+    b.addEventListener('click', function () { view = v; lost = null; draw(); body.scrollTop = 0; });
     tabs.appendChild(b);
     return b;
   });
@@ -721,12 +709,16 @@
   });
 
   function caption() {
-    if (!focus) return '기능에 마우스를 올리거나 누르면 어디에 생기는지 표시합니다.';
-    var name = '‘' + find(type.items, focus).name + '’ · ';
-    if (HIDDEN[type.id].indexOf(focus) !== -1) return name + '화면에 보이지 않는 작업입니다.';
-    var views = viewsOf(type, sel, focus);
+    var id = lost ? lost.id : focus;
+    if (!id) return '기능을 넣거나 빼면 그림에 바로 반영됩니다.';
+    var name = '‘' + find(type.items, id).name + '’ · ';
+    if (lost) return name + '뺐습니다.';
+    if (HIDDEN[type.id].indexOf(id) !== -1) return name + '화면에 보이지 않는 작업입니다.';
+    var views = viewsOf(type, sel, id);
+    // 넣은 뒤 다른 탭으로 옮겼으면 어느 화면에 있는지 알려 준다.
+    if (views.length && views.indexOf(view) === -1) return name + VIEWS[type.id][views[0]] + '에 있습니다.';
     var other = views.length > 1 ? ' ' + VIEWS[type.id][view ? 0 : 1] + '에도 있습니다.' : '';
-    return name + (sel[focus] ? '빨간 테두리 자리입니다.' : '넣으면 점선 자리에 생깁니다.') + other;
+    return name + '빨간 테두리 자리입니다.' + other;
   }
 
   function draw() {
@@ -737,14 +729,21 @@
     });
     cap.textContent = caption();
     var keep = body.scrollTop;
+    if (lost) {
+      // 뺀 자리가 그림 칸 밖이었으면, 그 높이로 먼저 옮긴 뒤 새 그림을 그린다.
+      body.innerHTML = render(type, view, lost.sel, lost.id).svg;
+      body.scrollTop = keep;
+      reveal();
+      keep = body.scrollTop;
+    }
     body.innerHTML = render(type, view, sel, focus).svg;
     body.scrollTop = keep;
     badges.textContent = '';
-    var shown = HIDDEN[type.id].filter(function (id) { return sel[id] || id === focus; });
+    var shown = HIDDEN[type.id].filter(function (id) { return sel[id]; });
     if (shown.length) {
       badges.appendChild(el('span', 'pv-badges-h', '화면 밖 작업'));
       shown.forEach(function (id) {
-        var b = el('span', 'pv-badge' + (sel[id] ? '' : ' is-ghost') + (id === focus ? ' is-hl' : ''), find(type.items, id).name);
+        var b = el('span', 'pv-badge' + (id === focus ? ' is-hl' : ''), find(type.items, id).name);
         b.dataset.feat = id;
         badges.appendChild(b);
       });
@@ -752,72 +751,39 @@
     reveal();
   }
 
-  // 가리킨 부분이 그림 칸 밖에 있으면 안으로 끌어온다.
+  // 표시한 부분이 그림 칸 밖에 있으면 안으로 끌어온다.
   function reveal() {
-    var mark = focus && body.querySelector('.pv-part.is-hl');
+    var mark = body.querySelector('.pv-part.is-hl');
     if (!mark) return;
     var a = mark.getBoundingClientRect(), b = body.getBoundingClientRect();
     if (a.top >= b.top + 4 && a.bottom <= b.bottom - 4) return;
     body.scrollTop += a.height > b.height ? a.top - b.top - 12 : (a.top + a.height / 2) - (b.top + b.height / 2);
   }
 
-  function point(id) {
-    if (id === focus) return;
-    focus = id;
-    if (id && HIDDEN[type.id].indexOf(id) === -1) {
-      var views = viewsOf(type, sel, id);
-      if (views.length && views.indexOf(view) === -1) view = views[0];
-    }
-    draw();
+  // 방금 넣거나 뺀 항목이 있는 화면으로 넘긴다. 지금 화면에도 있으면 그대로 둔다.
+  function turnTo(id, selection) {
+    var views = viewsOf(type, selection, id);
+    if (views.length && views.indexOf(view) === -1) view = views[0];
   }
-
-  function rowId(target) {
-    var li = target && target.closest ? target.closest('.feat[data-id]') : null;
-    return li ? li.dataset.id : null;
-  }
-
-  list.addEventListener('pointerover', function (e) {
-    if (e.pointerType === 'touch') return;
-    var id = rowId(e.target);
-    if (id !== ignore) { ignore = null; point(id); }
-  });
-  list.addEventListener('pointerleave', function (e) {
-    if (e.pointerType === 'touch') return;
-    ignore = null;
-    point(null);
-  });
-  list.addEventListener('focusin', function (e) {
-    var id = rowId(e.target);
-    if (id !== ignore) point(id);
-  });
-  list.addEventListener('focusout', function (e) {
-    var to = e.relatedTarget;
-    // 휴대폰에서 줄을 누른 뒤 '예시 화면'을 열 때는 표시를 남겨 둔다.
-    if (to && !list.contains(to) && !to.closest('#preview,[data-preview-toggle]')) point(null);
-  });
-  // 터치: 누른 줄을 표시한다. 뺀 경우에는 그림에서 바로 사라지게 둔다.
-  // 체크박스를 직접 누르면 click이 선택 반영(change)보다 먼저 오므로 한 박자 뒤에 확인한다.
-  list.addEventListener('click', function (e) {
-    var id = rowId(e.target);
-    if (!id) return;
-    setTimeout(function () {
-      if (sel[id]) { ignore = null; point(id); } else { ignore = id; point(null); }
-    }, 0);
-  });
 
   root.EstimatePreview = {
-    update: function (nextType, nextSel, totalText) {
-      if (type !== nextType) {
-        view = 0;
-        focus = null;
-        ignore = null;
-        body.scrollTop = 0;
-      }
+    // changed: 방금 넣거나 뺀 항목 id. 예시 구성, 처음 구성, 종류 전환에는 없다.
+    update: function (nextType, nextSel, totalText, changed) {
+      var before = sel, sameType = type === nextType;
       type = nextType;
       sel = nextSel;
       total.textContent = totalText;
-      // 뺄 수 없는 항목도 키보드로 가리킬 수 있게 한다.
-      list.querySelectorAll('.feat.is-need').forEach(function (li) { li.tabIndex = 0; });
+      if (!sameType) {
+        view = 0;
+        focus = lost = null;
+        body.scrollTop = 0;
+      } else if (changed) {
+        focus = sel[changed] ? changed : null;
+        lost = focus ? null : { id: changed, sel: before };
+        turnTo(changed, focus ? sel : before);
+      } else if (sel !== before) {
+        focus = lost = null;
+      }
       draw();
     }
   };

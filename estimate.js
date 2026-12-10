@@ -252,7 +252,7 @@
     if (res.added.length) msg = '먼저 필요한 ' + names(res.added) + '도 함께 넣었습니다.';
     if (res.removed.length) msg = '이 기능이 있어야 하는 ' + names(res.removed) + '도 함께 뺐습니다.';
     notify(msg);
-    update();
+    update(id);
   }
 
   var noticeTimer;
@@ -457,7 +457,8 @@
 
   function isWindows() { return /Windows/.test(navigator.userAgent); }
 
-  function update() {
+  // changed: 방금 넣거나 뺀 항목 id(예시 그림 표시용)
+  function update(changed) {
     var st = states[current.id];
     var r = compute(current, st.sel, data.vat);
 
@@ -538,7 +539,7 @@
       a.dataset.copyFirst = paste ? '1' : '';
     });
     renderPrint(r, consult);
-    if (root.EstimatePreview) root.EstimatePreview.update(current, st.sel, money(r.supplyWon));
+    if (root.EstimatePreview) root.EstimatePreview.update(current, st.sel, money(r.supplyWon), changed);
   }
 
   function copyText(text) {

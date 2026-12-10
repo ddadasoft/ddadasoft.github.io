@@ -152,7 +152,6 @@
 .pv-badges:empty{display:none}
 .pv-badges-h{color:var(--muted);font-weight:700;margin-right:2px}
 .pv-badge{padding:1px 9px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
-.pv-badge.is-ghost{background:#fff;border:1px dashed var(--red);color:var(--muted)}
 .pv-badge.is-hl{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .pv-note{margin:0;font-size:12px;color:var(--muted)}
 
@@ -192,12 +191,8 @@
 .pv svg .k-on-line,.pv svg .k-on-yellow{fill:var(--ink);font-weight:600}
 .pv svg .k-warn-t{fill:#9E2A10;font-weight:600}
 .pv svg .pv-mark{fill:none;stroke:none;pointer-events:none}
-.pv svg .pv-tag{fill:var(--red)}
 .pv svg .pv-part{animation:pv-in .3s ease-out}
-.pv svg .pv-part.is-ghost>:not(.pv-mark):not(.pv-tag):not(.k-on-red){opacity:.4}
-.pv svg .pv-part.is-ghost>.pv-mark{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4}
 .pv svg .pv-part.is-hl>.pv-mark{stroke:var(--red);stroke-width:2.5;fill:rgba(214,58,24,.07)}
-.pv svg .pv-part.is-hl.is-ghost>.pv-mark{stroke-width:2}
 @keyframes pv-in{from{opacity:0}to{opacity:1}}
 
 @media (min-width:1280px){
