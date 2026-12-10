@@ -535,6 +535,7 @@
     mail.href = href;
     mail.dataset.copyFirst = paste ? '1' : '';
     renderPrint(r, consult);
+    if (root.EstimatePreview) root.EstimatePreview.update(current, st.sel, money(r.supplyWon));
   }
 
   function copyText(text) {
