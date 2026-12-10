@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
-<link rel="stylesheet" href="style.css?v=20261210-2">
+<link rel="stylesheet" href="style.css?v=20261210-3">
 <link rel="preload" as="image" href="media/artdg-d-home-800.webp" imagesrcset="media/artdg-d-home-800.webp 800w, media/artdg-d-home-1600.webp 1600w" imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -70,7 +70,7 @@
       <a href="#process">진행 방식</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn" href="#quote">견적 요청</a>
+    <a class="btn" href="estimate.html">예상 견적 보기</a>
     <details class="menu">
       <summary aria-label="메뉴 열기"><span class="bars" aria-hidden="true"></span></summary>
       <nav aria-label="모바일 메뉴">
@@ -80,6 +80,7 @@
         <a href="#process">진행 방식</a>
         <a href="#team">팀</a>
         <a href="#faq">자주 묻는 질문</a>
+        <a href="estimate.html">예상 견적 보기</a>
         <a href="#quote">견적 안내</a>
       </nav>
     </details>
@@ -97,7 +98,7 @@
       <h1 id="hero-h"><span class="ph">쇼핑몰부터 관리자, 연동까지</span> <span class="ph">운영할 수 있게 만듭니다<span class="sq" aria-hidden="true"></span></span></h1>
       <p class="sub"><b>20년차 개발자들이 있는 팀</b>입니다. 게임 개발, 데이터 처리, 서비스 개발 회사에서 일했습니다. 100% 원격으로, 범위와 결과물을 정한 프로젝트를 맡습니다.</p>
       <p class="cta">
-        <a class="btn lg" href="#quote">견적 요청하기</a>
+        <a class="btn lg" href="estimate.html">예상 견적 보기</a>
         <a class="btn lg line" href="#work">대표 사례 보기</a>
       </p>
       <ul class="assure-line" aria-label="진행 조건">
@@ -394,37 +395,44 @@
   <div class="wrap">
     <div class="quote-head">
       <p class="eyebrow">08 · 견적 안내</p>
-      <h2 class="h2" id="quote-h">견적 요청을 받습니다</h2>
-      <p class="lede">만들고 싶은 것이나 막힌 문제를 보내 주시면, 범위와 일정, 금액을 정리해 견적으로 답합니다. 작은 수정 1건부터 프로젝트 전체까지 받습니다.</p>
+      <h2 class="h2" id="quote-h">무엇을 만드시나요?<br>누르면 예상 견적이 바로 나옵니다</h2>
     </div>
 
-    <a class="est-link" href="estimate.html"><span><b>예상 견적 계산기</b><span>기능을 넣고 빼면 금액과 작업일이 바로 바뀝니다</span></span><span class="est-go">계산해 보기 →</span></a>
+    <div class="est-box">
+      <ul class="est-types" aria-label="만들 것 고르기">
+        <li><a href="estimate.html#site"><b>소개·랜딩 홈페이지</b><span>회사·가게 소개, 이벤트 한 장</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="estimate.html#broker"><b>업체 중개·시공 사례</b><span>업체와 사례를 보여 주고 연락 연결</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="estimate.html#shop"><b>쇼핑몰</b><span>상품 소개부터 주문까지</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="estimate.html#admin"><b>관리자·업무 시스템</b><span>엑셀로 하던 일을 화면으로</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="estimate.html#app"><b>모바일 앱</b><span>아이폰·안드로이드, 스토어 등록까지</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="estimate.html#auto"><b>AI·업무 자동화</b><span>반복 작업, 챗봇, 외부 연동</span><i aria-hidden="true">→</i></a></li>
+      </ul>
+      <p class="est-note">기능을 넣거나 빼면 금액과 작업일이 바로 바뀝니다. 확정 금액이 아니며, 내용을 확인한 뒤 견적서로 안내합니다.</p>
+    </div>
+
+    <h3 class="need-h" id="ask-h">바로 문의</h3>
+    <p class="small ask-lede">작은 수정 1건부터 프로젝트 전체까지 받습니다. 만들고 싶은 것이나 막힌 문제를 보내 주시면 범위와 일정, 금액을 정리해 견적으로 답합니다.</p>
     <div class="quote-grid">
-      <div class="route main">
+      <div class="route">
         <p class="k">이메일로 요청</p>
-        <h3>메일 제목에 [견적 요청]을 붙여 주세요</h3>
         <a class="mail" href="mailto:dy@ddadasoft.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%9D%B4%EB%A6%84">dy@ddadasoft.com</a>
-        <p>예: <b>[견적 요청] 쇼핑몰 네이버페이 연동</b>. 버튼을 누르면 아래 항목이 채워진 메일이 열립니다.</p>
-        <a class="btn lg" href="mailto:dy@ddadasoft.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%9D%B4%EB%A6%84&amp;body=1.%20%ED%98%84%EC%9E%AC%20%EC%83%81%ED%99%A9%3A%0A%0A2.%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%B0%EA%B3%BC%3A%0A%0A3.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0A%0A4.%20%EC%B0%B8%EA%B3%A0%20%EC%9E%90%EB%A3%8C%28%EB%A7%81%ED%81%AC%C2%B7%ED%8C%8C%EC%9D%BC%29%3A%0A%0A5.%20%EC%98%88%EC%82%B0%20%EB%B2%94%EC%9C%84%28%EC%9E%88%EC%9C%BC%EB%A9%B4%29%3A%0A">견적 요청 메일 쓰기</a>
-        <button class="copy-mail" type="button" data-copy="dy@ddadasoft.com" hidden>주소 복사</button>
+        <p>버튼을 누르면 적을 항목이 채워진 메일이 열립니다.</p>
+        <p class="route-act">
+          <a class="btn ink" href="mailto:dy@ddadasoft.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%9D%B4%EB%A6%84&amp;body=1.%20%ED%98%84%EC%9E%AC%20%EC%83%81%ED%99%A9%3A%0A%0A2.%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%B0%EA%B3%BC%3A%0A%0A3.%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0A%0A4.%20%EC%B0%B8%EA%B3%A0%20%EC%9E%90%EB%A3%8C%28%EB%A7%81%ED%81%AC%C2%B7%ED%8C%8C%EC%9D%BC%29%3A%0A%0A5.%20%EC%98%88%EC%82%B0%20%EB%B2%94%EC%9C%84%28%EC%9E%88%EC%9C%BC%EB%A9%B4%29%3A%0A">견적 요청 메일 쓰기</a>
+          <button class="copy-mail" type="button" data-copy="dy@ddadasoft.com" hidden>주소 복사</button>
+        </p>
       </div>
       <div class="route">
         <p class="k">크몽으로 요청</p>
-        <h3>크몽 서비스 페이지에서 문의하세요</h3>
-        <p>위 서비스 가운데 가까운 것을 열고, 서비스 페이지의 문의 버튼으로 보내 주세요. 패키지 가격이 정해진 작은 작업은 크몽에서 바로 주문할 수 있습니다.</p>
-        <p class="small">크몽 연락 가능 시간: 오전 10시 ~ 오후 6시</p>
-        <a class="btn line" href="#services">크몽 서비스 보기</a>
+        <p>가까운 서비스를 열고 문의 버튼으로 보내 주세요. 연락 가능 시간은 오전 10시 ~ 오후 6시입니다.</p>
+        <p class="route-act"><a class="btn line" href="#services">크몽 서비스 보기</a></p>
+      </div>
+      <div class="route dg">
+        <p class="k">당근 동네 업체</p>
+        <p>성남시 분당구 삼평동 동네 업체 '따다소프트' 프로필입니다. 당근채팅으로 문의할 수 있습니다.</p>
+        <p class="route-act"><a class="btn line" href="https://www.daangn.com/kr/local-profile/wjtzs3u7c5xa/" rel="noopener">당근 프로필 보기</a></p>
       </div>
     </div>
-
-    <a class="dg" href="https://www.daangn.com/kr/local-profile/wjtzs3u7c5xa/" rel="noopener">
-      <span class="dg-badge" aria-hidden="true">당근</span>
-      <span class="dg-body">
-        <b>당근 동네 업체에서도 만날 수 있습니다</b>
-        <span>성남시 분당구 삼평동 동네 업체로 등록한 '따다소프트' 프로필입니다. 작업 사진과 소개를 보고 당근채팅으로 바로 문의할 수 있습니다.</span>
-      </span>
-      <span class="dg-go">당근 프로필 보기<span aria-hidden="true"> →</span></span>
-    </a>
 
     <h3 class="need-h" id="need-h">견적 요청 때 보내 주시면 좋은 정보</h3>
     <ol class="need" aria-labelledby="need-h">

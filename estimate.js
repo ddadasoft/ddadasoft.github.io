@@ -532,8 +532,11 @@
           '견적 계산기 구성으로 문의합니다.\n\n여기에 선택 내역을 붙여 넣어 주세요 (Ctrl+V).\n\n');
       }
     }
-    mail.href = href;
-    mail.dataset.copyFirst = paste ? '1' : '';
+    // 상단 버튼도 같은 메일을 연다.
+    [mail, $('mail-top')].forEach(function (a) {
+      a.href = href;
+      a.dataset.copyFirst = paste ? '1' : '';
+    });
     renderPrint(r, consult);
     if (root.EstimatePreview) root.EstimatePreview.update(current, st.sel, money(r.supplyWon));
   }
@@ -624,13 +627,18 @@
     update();
     notify('처음 구성으로 되돌렸습니다.');
   });
-  $('mail').addEventListener('click', function () {
-    if (!$('mail').dataset.copyFirst) return;
+  function copyBeforeMail(e) {
+    var top = e.currentTarget.id === 'mail-top';
+    if (!e.currentTarget.dataset.copyFirst) return;
     var text = currentText();
+    var done = '선택 내역을 복사했습니다. 메일 본문에 붙여 넣어 주세요 (Ctrl+V).';
     copyText(text).then(function () {
-      status('선택 내역을 복사했습니다. 메일 본문에 붙여 넣어 주세요 (Ctrl+V).');
+      status(done);
+      if (top) notify(done); // 상단에서는 합계 상자의 안내가 화면 밖일 수 있다.
     }, function () { showManual(text); });
-  });
+  }
+  $('mail').addEventListener('click', copyBeforeMail);
+  $('mail-top').addEventListener('click', copyBeforeMail);
   $('copy').addEventListener('click', function () {
     var text = currentText();
     $('manual').hidden = true;

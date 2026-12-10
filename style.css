@@ -239,23 +239,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* 견적 */
 .quote{background:var(--soft)}
-.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(32px,5vw,48px)}
+.quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 @media (max-width:860px){.quote-grid{grid-template-columns:1fr}}
-.route{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column}
+.route{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
 .route .k{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:.04em}
-.route h3{font-size:clamp(22px,2.4vw,26px);margin-bottom:12px}
-.route p{color:#3D4249}
-.route .btn{margin-top:auto;align-self:flex-start}
-/* 당근 동네 업체 */
-.dg{display:flex;align-items:center;gap:18px;margin-top:20px;padding:22px clamp(20px,3vw,30px);background:#fff;border:1px solid var(--line);border-left:4px solid #FF6F0F;border-radius:var(--radius);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-.dg:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,20,24,.08)}
-.dg-badge{flex:none;width:56px;height:56px;border-radius:14px;background:#FFF0E6;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:-.02em}
-.dg-body{flex:1;min-width:0}
-.dg-body b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
-.dg-body span{display:block;font-size:15px;color:var(--muted);line-height:1.6}
-.dg-go{flex:none;font-size:15px;font-weight:700;color:#8A3B00}
-@media (max-width:640px){.dg{align-items:flex-start;flex-wrap:wrap}.dg-go{width:100%;padding-left:74px}}
-.mail{align-self:flex-start;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-0.02em;text-decoration:none;border-bottom:3px solid var(--red);display:inline-block;margin:4px 0 18px;word-break:break-all}
+.route p{color:#3D4249;font-size:15px;line-height:1.65}
+.route .route-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:auto 0 0;padding-top:6px}
+.route.dg{border-top:3px solid #FF6F0F}
+.mail{align-self:flex-start;font-size:20px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;border-bottom:3px solid var(--red);display:inline-block;margin:0 0 12px;word-break:break-all}
 .need-h{font-size:18px;margin:clamp(32px,4vw,44px) 0 0}
 .need{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .need li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -378,8 +369,7 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.65}
 
 /* 견적 보강 */
 .quote-head{max-width:760px}
-.route.main{border:2px solid var(--ink)}
-.copy-mail{margin-top:10px;align-self:flex-start;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;cursor:pointer}
+.copy-mail{margin:0 4px;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;cursor:pointer}
 .table-wrap{min-width:0;overflow-x:auto}
 
 /* 움직임 줄이기 */
@@ -471,8 +461,17 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.65}
 .soft .svc-more{background:transparent}
 
 /* 견적 안내 → 계산기 */
-.est-link{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:0 0 20px;padding:20px 24px;border:2px solid var(--ink);border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;line-height:1.55}
-.est-link b{display:block;font-size:19px}
-.est-link span span,.est-link b+span{color:var(--muted);font-size:15px}
-.est-link .est-go{font-weight:700;border-bottom:2px solid var(--red)}
-.est-link:hover{background:var(--soft)}
+.est-box{margin-top:clamp(28px,4vw,40px);padding:clamp(16px,3vw,32px);background:var(--ink);color:var(--on-ink);border-radius:var(--radius)}
+.est-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.est-types a{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;height:100%;min-height:128px;padding:20px 52px 20px 22px;background:#fff;color:var(--ink);border:2px solid #fff;border-radius:12px;text-decoration:none;line-height:1.45}
+.est-types a:hover{border-color:var(--red)}
+.est-types b{font-size:clamp(18px,1.9vw,21px);letter-spacing:-0.02em}
+.est-types span{font-size:15px;color:var(--muted)}
+.est-types i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;font-weight:700;color:var(--red)}
+.est-note{margin:18px 2px 0;font-size:15px;color:var(--on-ink-2)}
+@media (max-width:860px){.est-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.est-types{grid-template-columns:minmax(0,1fr);gap:8px}.est-types a{min-height:0;padding:14px 48px 14px 16px;gap:2px}}
+.ask-lede{margin:8px 0 0}
+/* 좁은 폭: 긴 상단 버튼 글자가 한 줄에 들어가게 */
+@media (max-width:420px){.top .wrap{gap:8px;padding:0 16px}.brand img{height:21px}.top .btn{padding:8px 11px;font-size:14px}}
+@media (max-width:359px){.top .wrap{gap:6px;padding:0 10px}.brand img{height:17px}.top .btn{padding:8px 8px;font-size:13px}.menu summary{width:40px}}
