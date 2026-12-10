@@ -62,7 +62,8 @@
 .qty button:disabled{color:#C3C6CB;cursor:default}
 .qty output{min-width:48px;text-align:center;font-weight:700;font-size:15px}
 
-.summary{position:sticky;top:88px;max-height:calc(100vh - 104px);display:flex;flex-direction:column;background:var(--ink);color:var(--on-ink);border-radius:var(--radius);padding:22px 22px 18px;line-height:1.55;scroll-margin-top:84px}
+.summary{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:var(--ink);color:var(--on-ink);border-radius:var(--radius);padding:22px 22px 18px;line-height:1.55;scroll-margin-top:84px}
+.summary>*{flex:none}
 .summary h2{font-size:14px;letter-spacing:.06em;color:var(--on-ink-2);display:flex;justify-content:space-between;gap:12px}
 .summary h2 span:last-child{letter-spacing:0;color:var(--on-ink);text-align:right}
 .total{margin:8px 0 0;font-size:38px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
@@ -71,14 +72,23 @@
 .sum-meta dt{color:var(--on-ink-2)}
 .sum-meta dd{margin:0;text-align:right;font-weight:700}
 .sum-extra{margin:0 0 10px;font-size:13.5px;color:#FFB4A2}
-.sum-items{flex:1 1 auto;min-height:72px;display:flex;flex-direction:column;border-top:1px solid var(--line-ink);padding-top:10px}
+.summary>.sum-items{flex:0 1 auto;min-height:170px;display:flex;flex-direction:column;border-top:1px solid var(--line-ink);padding-top:10px}
 .sum-items h3{font-size:13px;color:var(--on-ink-2);font-weight:700;margin-bottom:4px}
-.sum-list{overflow:auto;min-height:0;font-size:14px;overscroll-behavior:contain}
-.sum-list li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.sum-list b{font-weight:600;white-space:nowrap}
-.sum-list .sum-cat{margin-top:8px;padding-top:6px;border-top:1px solid var(--line-ink);font-size:13px;font-weight:700;color:var(--on-ink-2)}
-.sum-list .sum-cat:first-child{margin-top:0;border-top:0;padding-top:0}
-.sum-list .ask{color:#FFB4A2}
+/* 분류를 펼쳐 자리가 모자라면 목록만 안에서 넘긴다. 막대는 숨기고 아래를 흐리게 해 더 있음을 알린다. */
+.sum-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-size:14px}
+.summary::-webkit-scrollbar,.sum-list::-webkit-scrollbar{display:none}
+.sum-list.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.sum-list>li+li{border-top:1px solid var(--line-ink)}
+.sum-list summary{display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;cursor:pointer;font-size:15px;font-weight:700}
+.sum-list summary::-webkit-details-marker{display:none}
+.sum-list summary small{font-size:13px;font-weight:600;color:var(--on-ink-2)}
+.sum-list summary b{margin-left:auto;font-size:16px;font-weight:800;white-space:nowrap}
+.sum-list summary::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 3px 4px;border-right:2px solid var(--on-ink-2);border-bottom:2px solid var(--on-ink-2);transform:rotate(45deg)}
+.sum-list details[open] summary::after{margin-bottom:-3px;transform:rotate(-135deg)}
+.sum-list ul{padding:0 0 10px}
+.sum-list ul li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--on-ink-2)}
+.sum-list ul b{font-weight:600;white-space:nowrap}
+.sum-list .ask summary,.sum-list .ask ul li{color:#FFB4A2}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .actions .btn{font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;padding:8px 10px}
 .actions .btn.lg{grid-column:1/-1;min-height:50px;font-size:16px}
@@ -90,7 +100,7 @@
 .sum-note a{color:#fff}
 @media (min-width:961px) and (max-height:720px){
   .summary{position:static;max-height:none}
-  .sum-list{max-height:220px}
+  .sum-list{overflow:visible}
 }
 
 .notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:1px solid #4A4F58;border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.5;box-shadow:0 16px 40px -16px rgba(18,20,24,.5)}
@@ -108,7 +118,7 @@
 @media (max-width:960px){
   .calc{grid-template-columns:minmax(0,1fr)}
   .summary{position:static;max-height:none}
-  .sum-list{max-height:none;overflow:visible}
+  .sum-list{overflow:visible}
   .terms{grid-template-columns:1fr}
   .types{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--on-ink);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));line-height:1.35;border-top:1px solid #4A4F58}

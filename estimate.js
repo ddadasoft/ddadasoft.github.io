@@ -207,8 +207,42 @@
   var $ = function (id) { return document.getElementById(id); };
   var BADGE = { need: '필수', drop: '기본 구성' };
   var states = {};
+  var openGroups = {};
   data.types.forEach(function (t) { states[t.id] = { sel: initial(t), consult: {} }; });
   var current = find(data.types, location.hash.slice(1)) || data.types[0];
+
+  // 합계 상자의 분류 한 줄. 누르면 항목이 펼쳐지고, 다시 그려도 펼친 상태가 남는다.
+  function sumGroup(name, count, total, rows, cls) {
+    var li = el('li', cls);
+    var box = el('details');
+    box.setAttribute('name', 'sum-group'); // 한 번에 한 분류만 펼친다.
+    box.open = !!openGroups[name];
+    box.addEventListener('toggle', function () {
+      openGroups[name] = box.open;
+      var list = li.parentNode;
+      if (!list) return;
+      // 펼친 항목이 목록 아래로 숨으면 보이는 곳까지 목록만 넘긴다(페이지는 그대로).
+      var hidden = li.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+      var room = li.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (box.open && hidden > 0 && getComputedStyle(list).overflowY === 'auto') list.scrollTop += Math.min(hidden, room);
+      list.dispatchEvent(new Event('scroll'));
+    });
+    var head = el('summary');
+    head.appendChild(el('span', null, name));
+    head.appendChild(el('small', null, count));
+    head.appendChild(el('b', null, total));
+    box.appendChild(head);
+    var items = el('ul');
+    rows.forEach(function (row) {
+      var item = el('li');
+      item.appendChild(el('span', null, row[0]));
+      item.appendChild(el('b', null, row[1]));
+      items.appendChild(item);
+    });
+    box.appendChild(items);
+    li.appendChild(box);
+    return li;
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -497,24 +531,15 @@
     var list = $('sum-list');
     list.textContent = '';
     groupLines(r.lines).forEach(function (g) {
-      var head = el('li', 'sum-cat');
-      head.appendChild(el('span', null, g.name));
-      head.appendChild(el('b', null, money(g.sum * 10000)));
-      list.appendChild(head);
-      g.lines.forEach(function (l) {
-        var li = el('li');
-        li.appendChild(el('span', null, lineName(l)));
-        li.appendChild(el('b', null, money(l.price * 10000)));
-        list.appendChild(li);
-      });
+      list.appendChild(sumGroup(g.name, g.lines.length + '개', money(g.sum * 10000), g.lines.map(function (l) {
+        return [lineName(l), money(l.price * 10000)];
+      })));
     });
-    if (consult.length) list.appendChild(el('li', 'sum-cat', '상담 후 견적'));
-    consult.forEach(function (c) {
-      var li = el('li', 'ask');
-      li.appendChild(el('span', null, c.name));
-      li.appendChild(el('b', null, '상담 후'));
-      list.appendChild(li);
-    });
+    if (consult.length) {
+      list.appendChild(sumGroup('상담 후 견적', consult.length + '건', '상담 후', consult.map(function (c) {
+        return [c.name, '상담 후'];
+      }), 'ask'));
+    }
 
     $('bar-total').textContent = money(r.supplyWon);
     $('bar-days').textContent = '약 ' + r.days + '일';
@@ -653,6 +678,15 @@
     document.title = '따다소프트 예상 견적 ' + today();
   });
   window.addEventListener('afterprint', function () { document.title = title; });
+
+  // 목록 아래에 더 볼 것이 있을 때만 흐림 표시를 붙인다.
+  var sumList = $('sum-list');
+  function markMore() {
+    sumList.classList.toggle('more', sumList.scrollHeight - sumList.scrollTop - sumList.clientHeight > 4 && getComputedStyle(sumList).overflowY === 'auto');
+  }
+  sumList.addEventListener('scroll', markMore);
+  window.addEventListener('resize', markMore);
+  if ('ResizeObserver' in window) new ResizeObserver(markMore).observe(sumList);
 
   // 휴대폰: 합계 상자가 화면에 보이면 아래 합계 줄을 숨긴다.
   if ('IntersectionObserver' in window) {
