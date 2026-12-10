@@ -469,3 +469,10 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.65}
 .soft .svc-list>li{border-color:#DCDDE0}
 .soft .starter{background:#fff;border:1px solid var(--line)}
 .soft .svc-more{background:transparent}
+
+/* 견적 안내 → 계산기 */
+.est-link{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:0 0 20px;padding:20px 24px;border:2px solid var(--ink);border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;line-height:1.55}
+.est-link b{display:block;font-size:19px}
+.est-link span span,.est-link b+span{color:var(--muted);font-size:15px}
+.est-link .est-go{font-weight:700;border-bottom:2px solid var(--red)}
+.est-link:hover{background:var(--soft)}

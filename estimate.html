@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예상 견적 계산기 · 기능을 넣고 빼며 홈페이지·쇼핑몰·앱 개발비 확인 | 따다소프트</title>
+<meta name="description" content="홈페이지, 업체 중개·시공 사례, 쇼핑몰, 관리자 시스템, 아이폰·안드로이드 앱, AI·업무 자동화. 기능을 넣고 빼면 예상 금액과 작업일이 바로 바뀝니다. 확정 금액이 아닌 예상 견적입니다.">
+<link rel="canonical" href="https://ddadasoft.com/estimate.html">
+<meta name="theme-color" content="#121418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="예상 견적 계산기 · 기능을 넣고 빼며 홈페이지·쇼핑몰·앱 개발비 확인 | 따다소프트">
+<meta property="og:description" content="홈페이지, 업체 중개·시공 사례, 쇼핑몰, 관리자 시스템, 아이폰·안드로이드 앱, AI·업무 자동화. 기능을 넣고 빼면 예상 금액과 작업일이 바로 바뀝니다. 확정 금액이 아닌 예상 견적입니다.">
+<meta property="og:url" content="https://ddadasoft.com/estimate.html">
+<meta property="og:site_name" content="따다소프트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ddadasoft.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="따다소프트 로고와 문구: 쇼핑몰부터 관리자, 연동까지 운영할 수 있게 만듭니다">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="style.css?v=20261210-2">
+<link rel="stylesheet" href="estimate.css?v=20261210-4">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "따다소프트", "item": "https://ddadasoft.com/"}, {"@type": "ListItem", "position": 2, "name": "예상 견적 계산기", "item": "https://ddadasoft.com/estimate.html"}]}
+</script>
+</head>
+<body class="estimate">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="따다소프트 홈"><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"></a>
+    <nav class="nav" aria-label="사이트 이동">
+      <a href="./#work">사례</a>
+      <a href="projects.html">프로젝트</a>
+      <a href="./#services">서비스</a>
+      <a href="./#process">진행 방식</a>
+      <a href="./#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn" href="./#quote">견적 요청</a>
+    <details class="menu">
+      <summary aria-label="메뉴 열기"><span class="bars" aria-hidden="true"></span></summary>
+      <nav aria-label="모바일 메뉴">
+        <a href="./#work">사례</a>
+        <a href="projects.html">프로젝트</a>
+        <a href="./#services">서비스</a>
+        <a href="./#process">진행 방식</a>
+        <a href="./#team">팀</a>
+        <a href="./#faq">자주 묻는 질문</a>
+        <a href="./#quote">견적 안내</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero compact" aria-labelledby="p-h"><div class="wrap"><p class="crumb"><a href="./">← 따다소프트</a></p><h1 id="p-h">예상 견적 계산기<span class="sq" aria-hidden="true"></span></h1><p class="sub">만들 것의 종류를 고르고 기능을 넣거나 빼면 금액과 작업일이 바로 바뀝니다. 확정 금액이 아니며, 내용을 확인한 뒤 견적서로 다시 안내합니다.</p></div></section>
+
+<noscript><div class="wrap no-calc"><p>계산기를 쓰려면 브라우저의 자바스크립트를 켜 주세요. 만들고 싶은 내용을 <a href="mailto:dy@ddadasoft.com">dy@ddadasoft.com</a>으로 보내 주셔도 됩니다.</p></div></noscript>
+
+<div class="calc-sec" id="calc" hidden>
+  <div class="wrap">
+    <h2 class="step-h" id="type-h"><span class="n">1</span>만들 것 고르기</h2>
+    <fieldset class="types" id="types" aria-labelledby="type-h"></fieldset>
+
+    <div class="calc">
+      <div>
+        <div class="list-head">
+          <h2 class="step-h"><span class="n">2</span>기능 넣고 빼기</h2>
+          <button type="button" class="reset" id="reset">처음 구성으로</button>
+        </div>
+        <p class="small">금액은 부가세 별도입니다. ‘필수’는 뺄 수 없고, ‘기본 구성’은 처음에 담겨 있지만 뺄 수 있습니다.</p>
+        <div id="features"></div>
+      </div>
+
+      <aside class="summary" id="summary" aria-label="예상 견적 합계">
+        <h2><span>예상 견적</span><span id="sum-type"></span></h2>
+        <p class="total" aria-live="polite" aria-atomic="true"><span id="sum-total"></span><small>부가세 별도</small></p>
+        <dl class="sum-meta">
+          <dt>부가세 포함</dt><dd id="sum-vat"></dd>
+          <dt>예상 작업일</dt><dd id="sum-days"></dd>
+        </dl>
+        <p class="sum-extra" id="sum-extra" hidden></p>
+        <div class="sum-items">
+          <h3>선택한 항목 <span id="sum-count"></span>개</h3>
+          <ul class="sum-list" id="sum-list" tabindex="0" aria-label="선택한 항목"></ul>
+        </div>
+        <div class="actions">
+          <a class="btn lg" id="mail" href="mailto:dy@ddadasoft.com">이 구성으로 문의하기</a>
+          <button type="button" class="btn line" id="copy">선택 내역 복사</button>
+          <button type="button" class="btn line" id="print">인쇄·PDF 저장</button>
+        </div>
+        <p class="act-status" id="act-status" role="status"></p>
+        <textarea class="manual" id="manual" readonly hidden aria-label="선택 내역"></textarea>
+        <p class="sum-note">메일 앱이 안 열리면 내역을 복사해 dy@ddadasoft.com으로 보내 주세요. 고른 내용은 이 브라우저에서만 계산하며 저장하거나 보내지 않습니다.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<section class="sec soft" aria-label="견적 조건"><div class="wrap terms">
+  <div>
+    <h2>함께 적용하는 조건</h2>
+    <ul>
+      <li>착수금 50%, 완료 후 잔금 50%. 세금계산서를 발행합니다.</li>
+      <li>작업일은 착수금 입금과 자료 전달이 끝난 날부터 셉니다.</li>
+      <li>수정은 3회까지입니다. 완료 후 14일 동안 정한 범위 안의 오류는 무료로 고칩니다.</li>
+      <li>소스는 잔금 확인 후 전달합니다.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>금액에 들어 있지 않은 것</h2>
+    <ul>
+      <li>도메인과 서버 이용료</li>
+      <li>문자, 결제, 지도, AI처럼 외부 서비스에 내는 사용료와 수수료</li>
+      <li>앱스토어·플레이스토어 개발자 등록비</li>
+      <li>글, 사진, 영상, 로고 같은 자료 제작</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid"><div><p class="eyebrow">자주 묻는 질문</p><h2 class="h2" id="faq-h">금액을 보고 많이 묻는 것</h2></div><div class="faq"><details><summary>여기 나온 금액이 확정인가요?</summary><p>아니요. 같은 이름의 기능도 화면 수, 규칙, 자료 상태에 따라 달라집니다. 문의 메일을 받으면 범위를 확인해 견적서로 안내합니다.</p></details><details><summary>크몽에서 본 시작가보다 높은 이유는 뭔가요?</summary><p>크몽의 시작가는 가장 작은 범위의 값입니다. 실제 주문은 화면과 기능이 늘면서 올라갑니다. 계산기는 고른 기능을 모두 넣은 금액입니다. 아주 작은 일이라면 <a href="./#services">크몽 서비스</a>가 더 맞을 수 있습니다.</p></details><details><summary>필요한 기능이 목록에 없어요.</summary><p>문의 메일의 ‘만들고 싶은 서비스’ 칸에 적어 주세요. 확인해서 견적에 함께 넣거나, 이번 범위에서 빼는 것이 나은지 알려 드립니다.</p></details></div></div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">
+      <img src="brand/signature-en-white.svg" width="165" height="28" alt="ddadasoft">
+      <p>따다소프트 · 100% 원격 · 프로젝트 단위 개발</p>
+      <p><a href="mailto:dy@ddadasoft.com">dy@ddadasoft.com</a></p>
+      <p><a href="https://www.daangn.com/kr/local-profile/wjtzs3u7c5xa/" rel="noopener">당근 동네 업체</a></p>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="fh">사례</p>
+        <ul>
+          <li><a href="case-artdg.html">artdg.com 재구축</a></li>
+          <li><a href="projects.html">비공개 프로젝트</a></li>
+          <li><a href="https://apps.apple.com/kr/app/%EB%94%94%EB%8D%B0%EC%9D%B4-%EB%B7%B0/id6808847194" rel="noopener">디데이 뷰</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">안내</p>
+        <ul>
+          <li><a href="./#services">크몽 서비스</a></li>
+          <li><a href="./#quote">견적 안내</a></li>
+          <li><a href="estimate.html">예상 견적 계산기</a></li>
+          <li><a href="ai-finish.html">AI 서비스 출시 마무리</a></li>
+          <li><a href="shop-migration.html">쇼핑몰 이전·이관</a></li>
+          <li><a href="naverpay.html">네이버페이 결제 연동</a></li>
+          <li><a href="admin-page.html">관리자 페이지 개발</a></li>
+          <li><a href="privacy.html">개인정보 처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 따다소프트</p>
+  </div>
+</footer>
+<div class="notice" id="notice" role="status"></div>
+<div class="bar" id="bar" hidden>
+  <p>예상 견적 · <span id="bar-days"></span><b id="bar-total"></b></p>
+  <a class="btn" href="#summary">내역 보기</a>
+</div>
+<div class="print-sheet">
+  <div class="p-head">
+    <div><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"><h2>예상 견적</h2></div>
+    <p>작성일 <span id="p-date"></span><br>확정 견적이 아닙니다</p>
+  </div>
+  <dl class="p-meta">
+    <dt>종류</dt><dd id="p-type"></dd>
+    <dt>예상 금액</dt><dd id="p-total"></dd>
+    <dt>예상 작업일</dt><dd id="p-days"></dd>
+  </dl>
+  <table>
+    <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col" class="num">금액</th></tr></thead>
+    <tbody id="p-lines"></tbody>
+  </table>
+  <div class="p-totals">
+    <div><span>공급가</span><span id="p-supply"></span></div>
+    <div><span>부가세</span><span id="p-vat"></span></div>
+    <div class="sum"><span>합계(부가세 포함)</span><span id="p-sum"></span></div>
+  </div>
+  <div class="p-block" id="p-consult" hidden><h3>상담 후 견적 (위 금액에 없음)</h3><p id="p-consult-list"></p></div>
+  <div class="p-block">
+    <h3>조건</h3>
+    <ul>
+      <li>화면 수, 규칙, 자료 상태에 따라 금액과 일정이 달라질 수 있어 확인 후 견적서로 다시 안내합니다.</li>
+      <li>착수금 50%, 완료 후 잔금 50%. 세금계산서를 발행합니다.</li>
+      <li>작업일은 착수금 입금과 자료 전달이 끝난 날부터 셉니다.</li>
+      <li>수정은 3회까지, 완료 후 14일 동안 정한 범위 안의 오류는 무료로 고칩니다. 소스는 잔금 확인 후 전달합니다.</li>
+      <li>도메인·서버 이용료, 외부 서비스 사용료, 앱스토어·플레이스토어 등록비, 자료 제작비는 별도입니다.</li>
+    </ul>
+  </div>
+  <p class="p-foot">따다소프트 · ddadasoft.com · dy@ddadasoft.com</p>
+</div>
+<script src="estimate-data.js?v=20261210-3" defer></script>
+<script src="estimate.js?v=20261210-4" defer></script>
+<script src="site.js?v=20261207-1" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b25ead1fd8d04e64a40728813327a379"}'></script>
+</body>
+</html>
