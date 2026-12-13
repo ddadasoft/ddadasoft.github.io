@@ -209,3 +209,8 @@ div.pvb svg{display:block;width:100%;height:auto}
 
 .subnav{margin:-8px 0 18px}.subnav .cpc.s{padding:9px 16px;font-size:14px}
 .ctabs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+.ct{position:relative;padding-left:48px}
+.ct .ci{position:absolute;left:14px;top:14px;color:#0E7C86;background:#E6F4F5;border-radius:9px;padding:6px;box-sizing:content-box;width:20px;height:20px}
+.ct[aria-selected=true] .ci{background:#0E7C86;color:#fff}
+@media(max-width:560px){.ctabs{grid-template-columns:1fr 1fr!important}.ct{padding:12px 10px 12px 10px}.ct .ci{position:static;margin-bottom:4px}.ct span{font-size:12px}}

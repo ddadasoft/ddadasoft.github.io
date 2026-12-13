@@ -226,7 +226,23 @@
     n5: ['앱스토어 심사·출시 대행', '앱 등록 정보, 심사 제출, 반려 사유 대응까지 출시를 대신 진행합니다.', 89000],
     n6: ['구글 시트 자동화', '구글 시트의 반복 입력·정리·알림을 자동으로 돌게 만듭니다.', 29000],
     n7: ['슬랙·카카오 알림 봇', '정한 일이 생기면 슬랙·카카오톡으로 알려 주는 봇을 만듭니다.', 49000],
-    n8: ['백업·오류 알림 설정', '서버 자동 백업과 오류가 나면 바로 알려 주는 알림을 설정합니다.', 99000]
+    n8: ['백업·오류 알림 설정', '서버 자동 백업과 오류가 나면 바로 알려 주는 알림을 설정합니다.', 99000],
+    n9: ['웹 미니게임 제작', '브라우저에서 바로 하는 가벼운 게임을 기획 범위에 맞춰 만듭니다.', 99000],
+    n10: ['Unity·Godot 게임 프로토타입', '핵심 재미를 확인할 수 있는 첫 플레이 버전을 만듭니다.', 79000],
+    n11: ['게임 데이터·밸런스 도구', '수치표와 전투·성장 계산을 돌려 보는 시뮬레이터와 편집 도구를 만듭니다.', 39000],
+    n12: ['실시간 채팅·알림 기능', '접속한 사람에게 바로 메시지와 알림이 가는 기능을 붙입니다.', 149000],
+    n13: ['멀티플레이·소켓 서버', '여러 사람이 동시에 접속해 상태를 나누는 서버를 만듭니다.', 99000],
+    n14: ['부하 테스트·병목 진단', '접속이 몰릴 때 어디서 느려지는지 재 보고 원인과 고칠 곳을 글로 정리합니다.', 49000],
+    n15: ['크롬 확장 프로그램 제작', '브라우저에서 반복하는 일을 버튼 하나로 줄이는 확장을 만듭니다.', 79000],
+    n16: ['공개 API 조회 웹 도구', '공개된 데이터를 불러와 검색·비교해 보여 주는 웹 화면을 만듭니다.', 79000],
+    n17: ['MCP·AI 도구 서버', 'AI가 업무 도구와 데이터를 쓸 수 있게 연결하는 서버를 만듭니다.', 99000],
+    n18: ['문자·메일 내역 자동 정리', '카드 문자나 메일 내역을 읽어 분류하고 장부에 자동으로 옮깁니다.', 39000],
+    n19: ['가계부·회계 웹앱', '입력, 분류, 월별 집계를 한 화면에서 보는 장부 서비스를 만듭니다.', 149000],
+    n20: ['전략 검증(백테스트) 도구', '과거 데이터로 규칙을 돌려 결과를 숫자와 그래프로 확인하는 도구입니다. 투자 판단은 고객이 합니다.', 119000],
+    n21: ['가격·재고 모니터링 알림 봇', '정한 사이트의 가격과 재고를 주기적으로 확인해 바뀌면 알려 줍니다.', 39000],
+    n22: ['자동매매 프로그램(실거래 연동)', '정한 규칙대로 거래소에 주문을 내는 프로그램을 만듭니다. 수익을 보장하지 않으며 거래 책임은 고객에게 있습니다.', 99000],
+    n23: ['이미지 일괄 처리 프로그램', '수백 장의 이미지를 크기·형식·이름 규칙대로 한 번에 바꿉니다.', 19000],
+    n24: ['AI 이미지 생성 자동화', '정해 둔 기준으로 이미지를 만들고 고르고 저장하는 과정을 자동으로 돌립니다.', 59000]
   };
   Object.keys(kExtra).forEach(function (k) { var e = kExtra[k]; kAll.push({ id: k, name: e[0], desc: e[1], price: e[2] }); });
   var kById = {}; kAll.forEach(function (x) { kById[x.id] = x; });
@@ -236,8 +252,29 @@
     { name: '웹 서비스·관리자', short: '관리자, 업무 시스템, 서비스 출시', types: ['admin'], ids: ['857057', '860088', '856347', 'n3', 'n4'] },
     { name: '모바일·데스크톱 앱', short: '아이폰 앱, 웹사이트 앱 출시', types: ['app'], ids: ['856342', '856992', '857090', 'n5'] },
     { name: '자동화·AI·데이터', short: '반복 업무, 챗봇, 데이터 수집', types: ['auto'], ids: ['856338', '857101', '860219', '857135', '857190', '860224', '857076', 'n6', 'n7'] },
-    { name: '서버·검색·분석', short: '배포, 보안 연결, 검색·통계 설정', types: [], ids: ['857152', '889355', '860223', '860225', 'n8'] }
+    { name: '서버·검색·분석', short: '배포, 보안 연결, 검색·통계 설정', types: [], ids: ['857152', '889355', '860223', '860225', 'n8'] },
+    { name: '게임·인터랙티브', short: '웹 게임, 프로토타입, 수치 도구', types: [], ids: ['n9', 'n10', 'n11'] },
+    { name: '실시간·대규모 서버', short: '채팅·알림, 동시 접속, 성능', types: [], ids: ['n12', 'n13', 'n14'] },
+    { name: '확장 프로그램·개발 도구', short: '크롬 확장, 조회 도구, AI 연결', types: [], ids: ['n15', 'n16', 'n17'] },
+    { name: '금융·회계 데이터', short: '내역 정리, 가계부, 장부', types: [], ids: ['n18', 'n19'] },
+    { name: '분석·자동매매 도구', short: '백테스트, 모니터링, 자동 거래', types: [], ids: ['n20', 'n21', 'n22'] },
+    { name: 'AI·이미지 콘텐츠 도구', short: '이미지 일괄 처리, AI 생성', types: [], ids: ['n23', 'n24'] }
   ].map(function (g) { g.items = g.ids.map(function (i) { return kById[i]; }).filter(Boolean); return g; });
+  var ICON = [
+    '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+    '<path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/>',
+    '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+    '<rect x="2.5" y="8" width="19" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4M16 11.5h.01M18 13.5h.01"/>',
+    '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    '<path d="M9 3h6v4a2 2 0 0 0 2 2h4v6h-4a2 2 0 0 0-2 2v4H9v-4a2 2 0 0 0-2-2H3V9h4a2 2 0 0 0 2-2z"/>',
+    '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+    '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>'
+  ];
+  function icon(i) { return '<svg class="ci" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICON[i] || ICON[0]) + '</svg>'; }
   function rootOf(tid) { for (var i = 0; i < kGroups.length; i++) if (kGroups[i].types.indexOf(tid) > -1) return i; return 0; }
   var kMode = false, kSel = {}, kCat = 0;
   var rtab = 'pv', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
@@ -274,7 +311,7 @@
   function tabsHtml() {
     return kGroups.map(function (g, i) {
       var c = g.items.filter(function (x) { return kSel[x.id]; }).length;
-      return '<button type="button" role="tab" class="ct" aria-selected="' + (kCat === i) + '" data-root="' + i + '"><b>' + esc(g.name) + (c ? ' <i class="kc">' + c + '</i>' : '') + '</b><span>' + esc(g.short) + '</span></button>';
+      return '<button type="button" role="tab" class="ct" aria-selected="' + (kCat === i) + '" data-root="' + i + '">' + icon(i) + '<b>' + esc(g.name) + (c ? ' <i class="kc">' + c + '</i>' : '') + '</b><span>' + esc(g.short) + '</span></button>';
     }).join('');
   }
   function subHtml() {
