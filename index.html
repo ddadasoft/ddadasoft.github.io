@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따다소프트 | 작은 도구부터 쇼핑몰·앱까지 만드는 개발 팀</title>
-<meta name="description" content="20년차 개발자들이 있는 개발 팀 따다소프트의 포트폴리오입니다. 운영 중인 쇼핑몰 artdg.com 재구축과 네이버페이 연동, 앱스토어 앱 디데이 뷰, 크몽 서비스 27개를 소개합니다. 이메일과 크몽으로 견적 요청을 받습니다.">
+<title>따다소프트 | 작은 프로그램부터 대규모 서비스까지 만드는 개발 팀</title>
+<meta name="description" content="웹, 앱, 자동화, AI까지 작은 프로그램부터 대규모 서비스까지 만드는 따다소프트입니다. 운영 중인 쇼핑몰 artdg.com 재구축과 네이버페이 연동, 앱스토어 앱 디데이 뷰를 소개하고, 견적 계산기로 금액과 기간을 바로 보여 드립니다.">
 <link rel="canonical" href="https://ddadasoft.com/">
 <meta name="naver-site-verification" content="11400360eaddd788d5c992175a6e03ada5a573c3" />
-<meta name="theme-color" content="#121418">
+<meta name="theme-color" content="#F5FAFB">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="따다소프트">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="따다소프트 | 작은 도구부터 쇼핑몰·앱까지 만드는 개발 팀">
-<meta property="og:description" content="운영 중인 쇼핑몰 재구축, 네이버페이 연동, iOS 앱 출시. 원격으로 범위를 정해 만듭니다. 견적 요청을 받습니다.">
+<meta property="og:title" content="따다소프트 | 작은 프로그램부터 대규모 서비스까지 만드는 개발 팀">
+<meta property="og:description" content="웹, 앱, 자동화, AI 개발. 운영 중인 쇼핑몰 재구축과 네이버페이 연동, iOS 앱 출시. 견적 계산기로 금액과 기간을 먼저 확인하세요.">
 <meta property="og:url" content="https://ddadasoft.com/">
 <meta property="og:image" content="https://ddadasoft.com/og.png?v=20261211">
 <meta property="og:image:width" content="1200">
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="stylesheet" href="style.css?v=20261211-1">
+<link rel="stylesheet" href="home.css?v=20261213-1">
 <link rel="preload" as="image" href="media/artdg-d-home-800.webp" imagesrcset="media/artdg-d-home-800.webp 800w, media/artdg-d-home-1600.webp 1600w" imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -42,7 +43,7 @@
       "image": "https://ddadasoft.com/og.png",
       "email": "dy@ddadasoft.com",
       "sameAs": ["https://www.daangn.com/kr/local-profile/wjtzs3u7c5xa/"],
-      "description": "작은 도구부터 쇼핑몰·앱까지 원격으로 개발하는 팀입니다. 범위와 결과물을 정한 프로젝트 단위로 일합니다.",
+      "description": "웹, 앱, 자동화, AI까지 작은 프로그램부터 대규모 서비스까지 원격으로 개발하는 팀입니다. 범위와 결과물을 정한 프로젝트 단위로 일합니다.",
       "contactPoint": {"@type": "ContactPoint", "contactType": "견적 요청", "email": "dy@ddadasoft.com", "availableLanguage": ["ko"]},
       "knowsAbout": ["쇼핑몰 개발", "네이버페이 연동", "관리자 페이지", "백엔드 API", "iOS 앱", "업무 자동화", "데이터 수집", "AI API 연동", "GA4 설치", "검색 최적화"]
     },
@@ -58,30 +59,31 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="prog" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="따다소프트 홈"><img src="brand/signature-en.svg" width="154" height="26" alt="ddadasoft"></a>
     <nav class="nav" aria-label="페이지 이동">
+      <a href="#calc">견적 계산</a>
       <a href="#work">사례</a>
-      <a href="#projects">프로젝트</a>
       <a href="#services">서비스</a>
       <a href="#process">진행 방식</a>
+      <a href="#terms">조건</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn" href="estimate.html">예상 견적 보기</a>
+    <a class="btn" href="#calc">견적 계산하기</a>
     <details class="menu">
       <summary aria-label="메뉴 열기"><span class="bars" aria-hidden="true"></span></summary>
       <nav aria-label="모바일 메뉴">
+        <a href="#calc">견적 계산</a>
         <a href="#work">사례</a>
-        <a href="#projects">프로젝트</a>
         <a href="#services">서비스</a>
         <a href="#process">진행 방식</a>
-        <a href="#team">팀</a>
+        <a href="#terms">조건</a>
         <a href="#faq">자주 묻는 질문</a>
-        <a href="estimate.html">예상 견적 보기</a>
-        <a href="#quote">견적 안내</a>
+        <a href="#quote">견적 보내기</a>
       </nav>
     </details>
   </div>
@@ -93,13 +95,13 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <ul class="tags" aria-label="맡는 분야">
-        <li>업무 자동화·도구</li><li>웹·쇼핑몰</li><li>관리자·백오피스</li><li>아이폰·안드로이드 앱</li>
+        <li>웹·앱</li><li>쇼핑몰</li><li>업무 자동화</li><li>AI 연동</li><li>서버·데이터</li><li>게임·데스크톱</li>
       </ul>
-      <h1 id="hero-h"><span class="ph">작은 도구부터 쇼핑몰·앱까지,</span> <span class="ph">쓸 수 있게 만듭니다<span class="sq" aria-hidden="true"></span></span></h1>
-      <p class="sub"><b>20년차 개발자들이 있는 팀</b>입니다. 작은 수정 1건부터 프로젝트 전체까지, 범위와 결과물을 먼저 정하고 100% 원격으로 만듭니다.</p>
+      <h1 id="hero-h"><span class="ph">작은 프로그램부터</span> <span class="ph"><em>대규모 서비스까지</em></span> <span class="ph">만듭니다</span></h1>
+      <p class="sub">웹, 앱, 자동화, AI까지 소프트웨어로 풀 수 있는 일을 맡습니다. 시작 전에 무엇을 얼마에 언제까지 받는지 글로 정하고, 끝나면 혼자 운영할 수 있게 넘겨 드립니다. 작은 문제 한 건은 9,000원 진단부터 시작할 수 있습니다. <b>20년차 개발자들이 있는 팀</b>이고, 모든 과정은 원격으로 진행합니다.</p>
       <p class="cta">
-        <a class="btn lg" href="estimate.html">예상 견적 보기</a>
-        <a class="btn lg line" href="#work">대표 사례 보기</a>
+        <a class="btn lg" href="#calc">내 견적 계산해 보기</a>
+        <a class="btn lg line" href="#work">사례 먼저 보기</a>
       </p>
       <ul class="assure-line" aria-label="진행 조건">
         <li>견적 무료</li><li>100% 원격</li><li>범위·결과물을 먼저 정함</li>
@@ -116,26 +118,39 @@
   </div>
   <div class="wrap">
     <ul class="proof" aria-label="핵심 사실">
-      <li><b>artdg.com</b><span>운영 중인 쇼핑몰을 옮겨 다시 만들었습니다</span></li>
-      <li><b>네이버페이</b><span>결제 연동 완료, 정상 동작합니다</span></li>
-      <li><b>디데이 뷰</b><span>앱스토어에 출시한 iOS 앱입니다</span></li>
-      <li><b>크몽 서비스 27개</b><span>9,000원 진단부터 맡길 수 있습니다</span></li>
+      <li><b>artdg.com</b><span>지금 운영 중인 쇼핑몰</span></li>
+      <li><b>네이버페이</b><span>연동 완료, 정상 동작</span></li>
+      <li><b>디데이 뷰</b><span>앱스토어에서 받을 수 있는 앱</span></li>
+      <li><b>크몽 서비스 27개</b><span>9,000원 진단부터</span></li>
     </ul>
+  </div>
+</section>
+
+
+<section class="sec calc" id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">예상 견적 계산기</p>
+      <h2 class="h2" id="calc-h">만들고 싶은 것을 고르면<br>금액과 기간이 나옵니다</h2>
+      <p class="lede">상담하기 전에 먼저 계산해 보세요. 기능을 넣고 빼면 금액과 작업일이 바로 바뀝니다. 결과가 마음에 들면 그대로 메일로 보내시면 됩니다.</p>
+    </div>
+    <div class="rv" id="mcalc"><p class="no-calc">계산기를 쓰려면 자바스크립트를 켜 주세요. 만들고 싶은 내용을 <a href="mailto:dy@ddadasoft.com">dy@ddadasoft.com</a>으로 보내 주셔도 됩니다.</p></div>
+    <p class="calc-more rv"><a class="tlink arrow" href="estimate.html">항목을 더 자세히 맞추려면 전체 계산기 </a></p>
   </div>
 </section>
 
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">01 · 대표 사례</p>
+      <p class="eyebrow">대표 사례</p>
       <h2 class="h2" id="work-h">artdg.com 쇼핑몰 재구축</h2>
-      <p class="lede">종이·미술 재료를 파는, 지금 운영 중인 쇼핑몰입니다. 그누보드와 영카트로 돌아가던 사이트를 Next.js 정적 사이트로 옮겨 다시 만들었고, 운영자가 값을 직접 고치는 관리자를 붙였습니다.</p>
+      <p class="lede">종이·미술 재료를 파는, 지금 운영 중인 쇼핑몰입니다. 오래된 쇼핑몰을 새로 만들고, 운영자가 값을 직접 고치는 관리자를 붙였습니다.</p>
     </div>
 
     <ol class="story" aria-label="사례 요약">
-      <li><p class="k">과제</p><p>옛 사이트의 상품 135개와 분류를 새 구조로 옮기고, 운영자가 가격과 구매 규칙을 관리자에서 직접 고칠 수 있게 하는 일이었습니다.</p></li>
-      <li><p class="k">한 일</p><p>Next.js 정적 사이트, Cloudflare Workers·D1 위의 관리자와 주문 API, 네이버페이 연동, 옛 주소 301과 검색용 자료를 만들었습니다.</p></li>
-      <li><p class="k">지금</p><p>운영 중입니다. 네이버페이 결제가 연동되어 정상 동작하고, 상품정보는 0.2초 안에 응답합니다.</p></li>
+      <li><p class="k">고민</p><p>오래된 쇼핑몰을 새로 만들면서 상품 135개를 그대로 옮기고, 운영자가 가격과 배송을 직접 고칠 수 있어야 했습니다.</p></li>
+      <li><p class="k">달라진 것</p><p>손님은 상품을 찾고 수량을 계산해 네이버페이로 바로 결제합니다. 운영자는 관리자 화면에서 가격과 배송을 직접 고칩니다.</p></li>
+      <li><p class="k">지금</p><p>운영 중입니다. 네이버페이 결제가 연동되어 정상 동작합니다.</p></li>
     </ol>
 
     <div class="case-grid">
@@ -147,11 +162,11 @@
         <p class="badge ok">네이버페이 연동 완료 · 정상 동작</p>
         <h3>상품을 찾고, 수량을 계산하고, 바로 결제합니다</h3>
         <ul class="checks">
-          <li><b>카탈로그·검색·분류</b>와 규격·가격·묶음 단위 표시</li>
-          <li><b>수량 계산과 장바구니</b>, 네이버페이 결제 연동</li>
-          <li><b>관리자</b>에서 상품·구매 규칙·묶음 할인·배송을 고치고, 발행해야 사이트에 반영</li>
-          <li><b>안전장치</b>: 가격 인하는 한 번에 25%까지, 원본가 50% 아래 불가, 변경 기록과 버전 충돌 방지</li>
-          <li><b>검색 노출</b>: 구조화 데이터, sitemap.xml, 옛 주소 301, 가격비교 상품 피드</li>
+          <li><b>상품 검색과 분류</b>, 규격·가격·묶음 단위 표시</li>
+          <li><b>수량 계산과 장바구니</b>, 네이버페이 결제</li>
+          <li><b>관리자</b>에서 상품, 구매 규칙, 묶음 할인, 배송을 고치고 발행해야 사이트에 반영</li>
+          <li><b>실수 방지</b>: 가격을 한 번에 크게 내리는 실수는 막고, 바꾼 기록이 남습니다</li>
+          <li><b>검색 노출</b>: 옛 주소가 새 주소로 이어지고, 검색에 필요한 자료를 갖췄습니다</li>
         </ul>
         <p class="links"><a class="btn ink" href="case-artdg.html">사례 자세히 보기</a><a class="tlink" href="https://artdg.com/" rel="noopener">artdg.com 방문</a></p>
       </div>
@@ -159,9 +174,7 @@
 
     <dl class="nums" aria-label="artdg.com 규모">
       <div><dt>옮긴 상품</dt><dd>135<small>개</small></dd></div>
-      <div><dt>분류</dt><dd>37<small>개</small></dd></div>
-      <div><dt>자동 테스트</dt><dd>587<small>개</small></dd></div>
-      <div><dt>화면을 눌러 보는 테스트</dt><dd>58<small>개</small></dd></div>
+      <div><dt>상품 분류</dt><dd>37<small>개</small></dd></div>
     </dl>
 
     <div class="admin-strip">
@@ -183,10 +196,11 @@
   </div>
 </section>
 
+
 <section class="sec soft" id="app" aria-labelledby="app-h">
   <div class="wrap app-grid">
     <div>
-      <p class="eyebrow">02 · 출시 앱</p>
+      <p class="eyebrow">출시 앱</p>
       <h2 class="h2" id="app-h">디데이 뷰 iOS 앱</h2>
       <p class="lede">날짜를 넣으면 남은 날을 세어 주는 앱입니다. 앱을 열지 않아도 홈 화면 위젯에 남은 날이 나옵니다. SwiftUI로 만들어 한국 앱스토어에 출시했습니다.</p>
       <dl class="facts">
@@ -204,13 +218,63 @@
   </div>
 </section>
 
+
+<section class="sec story-s" id="process" aria-labelledby="process-h">
+  <div class="wrap"><div class="ss-track">
+    <div class="ss-left">
+      <p class="eyebrow">진행 방식</p>
+      <h2 class="h2" id="process-h">일의 크기가 달라도<br>진행 방식은 같습니다</h2>
+      <ol class="ss-list">
+        <li data-i="0"><b>시작 전에 글로 정합니다</b><p>무엇을 얼마에 언제까지 받는지 먼저 적습니다. 9,000원짜리 수정도 큰 프로젝트도 같습니다.</p></li>
+        <li data-i="1"><b>중간 결과를 직접 확인합니다</b><p>만들어지는 모습을 보시고 괜찮을 때만 다음 단계로 넘어갑니다.</p></li>
+        <li data-i="2"><b>혼자 운영할 수 있게 넘겨 드립니다</b><p>운영 방법을 적은 설명서를 드립니다. 필요하면 가격과 글을 직접 고치는 관리 화면도 만듭니다.</p></li>
+      </ol>
+    </div>
+    <div class="ss-right" aria-hidden="true"><div class="ss-frame">
+      <img class="on" src="media/artdg-d-home-1600.webp" width="1600" height="1000" alt="" loading="lazy">
+      <img src="media/t-admin-bundle-discount-480.webp" width="480" height="270" alt="" loading="lazy">
+      <img src="media/t-admin-shipping-480.webp" width="480" height="270" alt="" loading="lazy">
+    </div></div>
+  </div></div>
+</section>
+
+<section class="sec soft" id="types" aria-labelledby="types-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">맡는 일</p>
+      <h2 class="h2" id="types-h">이런 일을 맡습니다</h2>
+      <p class="lede">목록에 없는 일도 메일로 물어봐 주세요. 소프트웨어로 풀 수 있는 일이면 범위를 정해 맡습니다.</p>
+    </div>
+    <ul class="types">
+      <li class="type rv"><h3>웹 서비스·쇼핑몰</h3><p>회사 소개 홈페이지, 쇼핑몰, 예약·회원 서비스, 직접 관리하는 관리자 화면</p><span class="tfrom">59,000원부터</span></li>
+      <li class="type rv"><h3>모바일·데스크톱 앱</h3><p>아이폰 앱, 운영 중인 사이트의 앱 출시, 윈도우 프로그램</p><span class="tfrom">59,000원부터</span></li>
+      <li class="type rv"><h3>업무 자동화</h3><p>매일 하는 반복 업무, 엑셀 작업, 자료 수집, 알아서 돌아가는 봇</p><span class="tfrom">9,000원부터</span></li>
+      <li class="type rv"><h3>AI 서비스·연동</h3><p>ChatGPT 같은 AI를 업무와 서비스에 연결, 챗봇, 문서·데이터 처리</p><span class="tfrom">9,000원부터</span></li>
+      <li class="type rv"><h3>서버·데이터·연동</h3><p>서버 배포, 데이터베이스, 결제·외부 서비스 연동, 느린 곳 개선</p><span class="tfrom">9,000원부터</span></li>
+      <li class="type rv"><h3>그 밖의 맞춤 개발</h3><p>게임, 개발 도구, 내부 시스템 등 목록에 없는 일도 범위를 정해 맡습니다</p><span class="tfrom">상담 후 견적</span></li>
+    </ul>
+    <p class="small price-src">시작가는 크몽 서비스 페이지의 가장 작은 패키지 가격입니다. 2026년 12월 13일 기준입니다.</p>
+
+    <div class="sec-head price-head" id="price">
+      <h2 class="h2">가격은 이렇게 시작합니다</h2>
+      <p class="lede">실제 금액은 범위가 정해진 뒤 글로 확정합니다.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier rv"><span class="ttag">1단계 · 진단·수정 1건</span><p class="tp">9,000원<small> 부터</small></p><ul><li>왜 안 되는지, 어디를 고치면 되는지 글로 정리</li><li>고치는 일은 그다음에 범위를 정해 맡김</li><li>오류, 연동, 배포, 이관 문제 진단</li></ul><a class="btn line" href="https://kmong.com/gig/860209" rel="noopener">크몽에서 진단 신청</a></div>
+      <div class="tier hot rv"><span class="ttag">2단계 · 기능·소규모 제작</span><p class="tp">39,000원<small> 부터</small></p><ul><li>기능 추가, 홈페이지, 자동화, AI 연동, 앱 첫 버전</li><li>받을 결과물과 일정을 먼저 글로 정함</li><li>직접 운영할 수 있는 설명서 포함</li></ul><a class="btn" href="#calc">견적 계산하기</a></div>
+      <div class="tier rv"><span class="ttag">3단계 · 서비스·프로그램 프로젝트</span><p class="tp">99,000원<small> ~ 1,490,000원</small></p><ul><li>쇼핑몰, 웹·앱 서비스, 자동화 시스템 새로 만들기</li><li>중간 결과를 보시고 확인한 뒤 다음 단계로</li><li>끝나면 운영 설명서와 함께 넘김</li></ul><a class="btn line" href="#calc">프로젝트 견적 계산</a></div>
+    </div>
+    <p class="small price-src">3단계 금액은 크몽 쇼핑몰·MVP 패키지의 가격 범위입니다. 더 큰 일은 범위를 정한 뒤 견적을 드립니다.</p>
+  </div>
+</section>
+
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <div class="sec-head split-head">
       <div>
-        <p class="eyebrow">03 · 비공개 프로젝트</p>
+        <p class="eyebrow">비공개 프로젝트</p>
         <h2 class="h2" id="projects-h">비공개로 만들어 온 프로젝트</h2>
-        <p class="lede">웹 서비스, 자동화, 개발 도구, 앱, 게임까지 있습니다. 이름과 데이터는 공개하지 않고 기능과 규모를 보여 드립니다.</p>
+        <p class="lede">웹 서비스, 자동화, 개발 도구, 앱, 게임까지 있습니다. 화면과 기능을 보여 드립니다.</p>
       </div>
       <a class="btn ink" href="projects.html">비공개 프로젝트 16개 보기</a>
     </div>
@@ -228,10 +292,11 @@
   </div>
 </section>
 
+
 <section class="sec soft" id="services" aria-labelledby="services-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">04 · 크몽 서비스</p>
+      <p class="eyebrow">크몽 서비스</p>
       <h2 class="h2" id="services-h">크몽에서 판매 중인 서비스 27개</h2>
       <p class="lede">정해진 패키지로 바로 맡길 수 있는 작업입니다. 가격은 크몽 서비스 페이지의 가장 작은 패키지 가격이고, 누르면 크몽에서 패키지 구성과 작업 기간을 볼 수 있습니다.</p>
     </div>
@@ -310,45 +375,18 @@
   </div>
 </section>
 
-<section class="sec ink" id="process" aria-labelledby="process-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">05 · 진행 방식</p>
-      <h2 class="h2" id="process-h">상담 → 견적 → 개발 → 인수인계</h2>
-      <p class="lede">모든 과정을 원격으로 진행합니다. 시작 전에 범위와 결과물을 정하고, 그 범위대로 만듭니다.</p>
-    </div>
-    <ol class="steps">
-      <li><p class="n">01</p><h3>상담</h3><p>지금 상황과 원하는 결과를 듣고, 바로 되는 일과 확인이 필요한 일을 나눕니다.</p><p class="out">받는 것: 상황 정리</p></li>
-      <li><p class="n">02</p><h3>견적</h3><p>범위, 결과물, 일정, 금액을 글로 정리해 드립니다. 정한 범위 밖의 일은 따로 합의합니다.</p><p class="out">받는 것: 범위·일정·금액</p></li>
-      <li><p class="n">03</p><h3>개발</h3><p>합의한 순서대로 만들고, 중간 결과를 보여 드리며 확인받습니다.</p><p class="out">받는 것: 중간 결과</p></li>
-      <li><p class="n">04</p><h3>인수인계</h3><p>소스와 배포 방법, 운영 문서를 넘깁니다. 소스 전체를 넘기는지는 계약마다 정합니다.</p><p class="out">받는 것: 소스·배포 방법·운영 문서</p></li>
-    </ol>
-    <ul class="assure" aria-label="artdg.com에 갖춘 것">
-      <li><b>자동 테스트</b><span>artdg.com에는 자동 테스트 587개와 화면을 눌러 보는 테스트 58개가 있습니다.</span></li>
-      <li><b>배포 가드</b><span>코드가 뒤처지거나 커밋하지 않은 변경이 있으면 배포가 시작되지 않습니다.</span></li>
-      <li><b>운영 문서</b><span>배포 방법과 관리자 매뉴얼을 운영 문서로 남겼습니다.</span></li>
-    </ul>
-  </div>
-</section>
 
-<section class="sec" id="team" aria-labelledby="team-h">
-  <div class="wrap team-grid">
-    <div>
-      <p class="eyebrow">06 · 팀</p>
-      <h2 class="h2" id="team-h">기능을 쌓기 전에 구조를 먼저 잡습니다</h2>
-      <p class="team-big">20년차 개발자들이 있는 팀입니다.</p>
-      <p class="muted">게임 개발, 데이터 처리, 서비스 개발 회사에서 일했습니다. 웹 서비스, 데이터 수집과 자동화, AI 연동, 백엔드를 비공개 프로젝트로 만들어 왔습니다.</p>
+<section class="sec" id="terms" aria-labelledby="terms-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">맡기기 전에 알아 둘 조건</p>
+      <h2 class="h2" id="terms-h">수정, 대금, 개인정보 조건입니다</h2>
     </div>
-    <div class="stackbox">
-      <p class="stack-h">비공개 프로젝트에서 쓴 기술</p>
-      <dl class="stack">
-        <div><dt>언어</dt><dd><ul class="chips"><li>TypeScript</li><li>Go</li><li>Rust</li><li>Python</li><li>Swift</li><li>GDScript</li><li>SQL</li></ul></dd></div>
-        <div><dt>웹·서버</dt><dd><ul class="chips"><li>Next.js</li><li>React</li><li>Cloudflare Workers</li><li>D1</li><li>Durable Objects</li><li>Supabase</li><li>FastAPI</li><li>SQLite</li></ul></dd></div>
-        <div><dt>앱·게임</dt><dd><ul class="chips"><li>SwiftUI</li><li>iCloud</li><li>WidgetKit</li><li>Godot</li><li>PixiJS</li><li>PWA</li></ul></dd></div>
-        <div><dt>AI·자동화</dt><dd><ul class="chips"><li>LLM API 연동</li><li>임베딩 검색</li><li>MCP</li><li>에이전트 오케스트레이션</li></ul></dd></div>
-        <div><dt>품질</dt><dd><ul class="chips"><li>자동 테스트</li><li>Playwright E2E</li><li>TLA+ 모델 검사</li><li>결정론 시뮬레이션</li></ul></dd></div>
-      </dl>
-      <p class="links"><a class="tlink arrow" href="projects.html">프로젝트별 기능과 규모 보기 </a></p>
+    <div class="promise">
+      <div class="rv"><i>01</i><h3>범위와 금액은 글로 확정합니다</h3><p>받을 결과물, 금액, 일정을 시작 전에 적어서 확인받습니다.</p></div>
+      <div class="rv"><i>02</i><h3>수정은 3회, 오류는 14일</h3><p>수정은 3회까지 가능합니다. 완료 후 14일 동안 정한 범위 안의 오류는 무료로 고칩니다.</p></div>
+      <div class="rv"><i>03</i><h3>대금은 반씩 나눕니다</h3><p>착수금 50%, 완료 후 잔금 50%입니다. 세금계산서를 발행하고, 소스는 잔금 확인 후 드립니다.</p></div>
+      <div class="rv"><i>04</i><h3>계산기 입력은 저장하지 않습니다</h3><p>고른 내용은 이 화면 안에서만 계산합니다. 메일로 보내기 전에는 어디에도 전달되지 않습니다.</p></div>
     </div>
   </div>
 </section>
@@ -356,9 +394,9 @@
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div>
-      <p class="eyebrow">07 · 자주 묻는 질문</p>
+      <p class="eyebrow">자주 묻는 질문</p>
       <h2 class="h2" id="faq-h">맡기기 전에 많이 묻는 것</h2>
-      <p class="muted">여기에 없는 질문은 견적 요청 메일에 함께 적어 주세요.</p>
+      <p class="muted">여기에 없는 질문은 견적 메일에 함께 적어 주세요.</p>
     </div>
     <div class="faq">
       <details>
@@ -393,27 +431,15 @@
   </div>
 </section>
 
+
 <section class="sec quote" id="quote" aria-labelledby="quote-h">
   <div class="wrap">
-    <div class="quote-head">
-      <p class="eyebrow">08 · 견적 안내</p>
-      <h2 class="h2" id="quote-h">무엇을 만드시나요?<br>누르면 예상 견적이 바로 나옵니다</h2>
+    <div class="quote-head rv">
+      <p class="eyebrow">견적 보내기</p>
+      <h2 class="h2" id="quote-h">견적이 마음에 드시나요?</h2>
+      <p class="lede">계산기에서 고른 내용이 메일 본문에 그대로 들어갑니다. 확인한 뒤 범위와 금액을 글로 답해 드립니다.</p>
+      <p class="end-act"><a class="btn lg" href="#calc">계산기로 돌아가기</a> <a class="tlink" href="mailto:dy@ddadasoft.com?subject=%5B%EB%AC%B8%EC%9D%98%5D">계산기 없이 직접 메일 쓰기</a></p>
     </div>
-
-    <div class="est-box">
-      <ul class="est-types" aria-label="만들 것 고르기">
-        <li><a href="estimate.html#site"><b>소개·랜딩 홈페이지</b><span>회사·가게 소개, 이벤트 한 장</span><i aria-hidden="true">→</i></a></li>
-        <li><a href="estimate.html#broker"><b>업체 중개·시공 사례</b><span>업체와 사례를 보여 주고 연락 연결</span><i aria-hidden="true">→</i></a></li>
-        <li><a href="estimate.html#shop"><b>쇼핑몰</b><span>상품 소개부터 주문까지</span><i aria-hidden="true">→</i></a></li>
-        <li><a href="estimate.html#admin"><b>관리자·업무 시스템</b><span>엑셀로 하던 일을 화면으로</span><i aria-hidden="true">→</i></a></li>
-        <li><a href="estimate.html#app"><b>모바일 앱</b><span>아이폰·안드로이드, 스토어 등록까지</span><i aria-hidden="true">→</i></a></li>
-        <li><a href="estimate.html#auto"><b>AI·업무 자동화</b><span>반복 작업, 챗봇, 외부 연동</span><i aria-hidden="true">→</i></a></li>
-      </ul>
-      <p class="est-note">기능을 넣거나 빼면 금액과 작업일이 바로 바뀝니다. 확정 금액이 아니며, 내용을 확인한 뒤 견적서로 안내합니다.</p>
-    </div>
-
-    <h3 class="need-h" id="ask-h">바로 문의</h3>
-    <p class="small ask-lede">작은 수정 1건부터 프로젝트 전체까지 받습니다. 만들고 싶은 것이나 막힌 문제를 보내 주시면 범위와 일정, 금액을 정리해 견적으로 답합니다.</p>
     <div class="quote-grid">
       <div class="route">
         <p class="k">이메일로 요청</p>
@@ -435,14 +461,6 @@
         <p class="route-act"><a class="btn line" href="https://www.daangn.com/kr/local-profile/wjtzs3u7c5xa/" rel="noopener">당근 프로필 보기</a></p>
       </div>
     </div>
-
-    <h3 class="need-h" id="need-h">견적 요청 때 보내 주시면 좋은 정보</h3>
-    <ol class="need" aria-labelledby="need-h">
-      <li><b><i>1</i>현재 상황</b><span>지금 쓰는 사이트나 시스템, 막힌 곳</span></li>
-      <li><b><i>2</i>원하는 결과</b><span>무엇이 되면 끝인지, 누가 쓰는지</span></li>
-      <li><b><i>3</i>일정</b><span>원하는 시작일과 마감일</span></li>
-      <li><b><i>4</i>참고 자료</b><span>링크, 화면, 기획 문서, 비슷한 사이트</span></li>
-    </ol>
     <p class="q-note">견적 요청에는 비용이 들지 않고, 요청만으로 계약이 진행되지 않습니다. 금액은 범위를 정한 뒤 알려 드립니다.</p>
   </div>
 </section>
@@ -471,7 +489,8 @@
         <ul>
           <li><a href="#services">크몽 서비스</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
-          <li><a href="#quote">견적 안내</a></li>
+          <li><a href="#calc">견적 계산</a></li>
+          <li><a href="#quote">견적 보내기</a></li>
           <li><a href="estimate.html">예상 견적 계산기</a></li>
           <li><a href="ai-finish.html">AI 서비스 출시 마무리</a></li>
           <li><a href="shop-migration.html">쇼핑몰 이전·이관</a></li>
@@ -484,7 +503,9 @@
     <p class="copy">© 2026 따다소프트</p>
   </div>
 </footer>
+<script src="estimate-data.js?v=20261210-3" defer></script>
 <script src="site.js?v=20261207-1" defer></script>
+<script src="home.js?v=20261213-1" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b25ead1fd8d04e64a40728813327a379"}'></script>
 </body>
 </html>
