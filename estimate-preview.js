@@ -35,7 +35,8 @@
 
   /* ───── 그림 조각 ───── */
   function R(x, y, w, h, cls, rx) {
-    return '<rect class="' + (cls || 'k-box') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 6 : rx) + '"/>';
+    var g = { 'k-photo': 'pvg-photo', 'k-soft': 'pvg-soft', 'k-btn-red': 'pvg-btn' }[cls];
+    return '<rect class="' + (cls || 'k-box') + '"' + (g ? ' style="fill:url(#' + g + ')"' : '') + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 6 : rx) + '"/>';
   }
   function T(x, y, s, cls, anchor) {
     return '<text class="' + (cls || 'k-t') + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(s) + '</text>';
@@ -107,7 +108,7 @@
         p.y += h + GAP;
       },
       titled: function (id, h, title, draw) {
-        p.block(id, h, function (y) { return T(X, y + 12, title, 'k-b') + draw(y + 20); });
+        p.block(id, h, function (y) { return R(3, y + 2, 3, 12, 'k-red', 1.5) + T(X, y + 12, title, 'k-b') + draw(y + 20); });
       },
       drawn: drawn
     };
@@ -118,7 +119,7 @@
   function browser(p, address) {
     var chrome = R(0.5, 0.5, W - 1, p.y + 1, 'k-frame', 10) +
       R(1, 1, W - 2, 25, 'k-soft', 9) + L('M1 26h' + (W - 2)) +
-      C(13, 13, 3.5, 'k-dot') + C(24, 13, 3.5, 'k-dot') + C(35, 13, 3.5, 'k-dot') +
+      C(13, 13, 3.5, 'k-dot-r') + C(24, 13, 3.5, 'k-dot-y') + C(35, 13, 3.5, 'k-dot-g') +
       R(50, 5, 180, 16, 'k-paper', 8) + T(60, 17, address, 'k-xs k-dim');
     return { body: chrome + p.out, height: Math.ceil(p.y + 3) };
   }
@@ -628,7 +629,7 @@
     var names = p.drawn.filter(function (id) { return sel[id]; }).map(function (id) { return find(type.items, id).name; });
     var title = type.name + ' ' + VIEWS[type.id][view] + ' 예시 그림' + (names.length ? '. 표시한 기능: ' + names.join(', ') : '');
     return {
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 ' + W + ' ' + (out.height + 12) + '" role="img" aria-label="' + esc(title) + '"><title>' + esc(title) + '</title>' + out.body + '</svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 ' + (W + 16) + ' ' + (out.height + 30) + '" role="img" aria-label="' + esc(title) + '"><title>' + esc(title) + '</title>' + '<defs><linearGradient id="pvg-photo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F6F7"/><stop offset="1" stop-color="#DAE5E8"/></linearGradient><linearGradient id="pvg-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9FBFC"/><stop offset="1" stop-color="#EEF4F6"/></linearGradient><linearGradient id="pvg-btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#169AA5"/><stop offset="1" stop-color="#0E7C86"/></linearGradient></defs>' + out.body + '</svg>',
       parts: p.drawn
     };
   }

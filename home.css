@@ -177,3 +177,29 @@ button.pvb svg{display:block;width:100%;height:auto;margin:0 auto}
 .pvhd+.pvc{margin-top:8px}
 .cr.tall{position:static}
 @media(max-width:560px){.box{padding:18px 14px}button.pvb{padding:6px 4px}}
+
+.pvb svg{overflow:visible}
+.pvb svg text{font-family:inherit;letter-spacing:-.01em}
+.pvb svg .k-frame{fill:#fff;stroke:#D3D9DF;filter:drop-shadow(0 6px 14px rgba(11,22,38,.16))}
+.pvb svg .k-photo-mark{fill:#B9CED2}
+.pvb svg .k-bar{fill:#E2E8EC}
+.pvb svg .k-box,.pvb svg .k-paper,.pvb svg .k-field{stroke:#D3DAE0}
+.pvb svg .k-ink,.pvb svg .k-btn-ink,.pvb svg .k-chip-on{fill:#0B1626}
+.pvb svg .k-dot-r{fill:#F0A29B}.pvb svg .k-dot-y{fill:#EFD28A}.pvb svg .k-dot-g{fill:#9CCFA5}
+.pvb svg .k-empty{fill:#F9FBFC;stroke:#BFC8D0}
+
+.pvb svg .pv-mark{pointer-events:all}
+.pvb svg .pv-part{cursor:pointer;outline:none}
+.pvb svg .pv-part:hover>.pv-mark,.pvb svg .pv-part.is-hov>.pv-mark{stroke:var(--red);stroke-width:2;fill:rgba(14,124,134,.08)}
+.pvb svg .pv-part:focus-visible>.pv-mark{stroke:#0B1626;stroke-width:2.5;stroke-dasharray:5 3;fill:rgba(14,124,134,.06)}
+.pvb svg .pv-part.is-hl>.pv-mark{stroke-width:3;fill:rgba(14,124,134,.12)}
+div.pvb{position:relative;background:#fff;border-radius:14px;padding:10px 8px;box-shadow:inset 0 0 0 1px #243955}
+div.pvb svg{display:block;width:100%;height:auto}
+.pvtip{position:absolute;z-index:3;pointer-events:none;background:#0B1626;color:#fff;font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0B162655}
+.pvc b{color:#fff}.pvc em{font-style:normal;color:#8FB5C0}
+.pvc{min-height:3.2em;line-height:1.5}
+.pvx{all:unset;cursor:pointer;margin-left:6px;padding:2px 9px;border:1px solid #6FE0D2;border-radius:99px;color:#6FE0D2;font-size:12.5px;font-weight:700}
+.pvx:hover{background:#12333A}.pvx:focus-visible,.pvz-open:focus-visible{outline:3px solid #6FE0D2;outline-offset:2px}
+.pvz-open{all:unset;cursor:zoom-in;color:#6FE0D2;text-decoration:underline;font-weight:700}
+.it.flash{animation:flash 1.3s ease-out}@keyframes flash{0%,40%{background:#D5EFF0;box-shadow:0 0 0 2px #0E7C86}100%{background:transparent;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.it.flash{animation:none;background:#D5EFF0}}

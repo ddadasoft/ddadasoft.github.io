@@ -290,7 +290,7 @@
       '<p class="cs">2. 기능을 넣고 빼 보세요</p>' + cats + '</div>' +
       '<aside class="cr"><div class="box">' + head + send + panel +
       '<p class="fine">메일 앱이 열리면 보내기만 누르세요. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다. 확정 금액이 아닌 예상 견적입니다.</p></div></aside></div>';
-    fitSticky();
+    fitSticky(); decorate();
   }
   // 오른쪽 상자가 화면보다 길면 따라다니지 않고 흐름대로 둔다(상자 안에서 따로 스크롤하지 않기 위해).
   function fitSticky() {
@@ -310,22 +310,51 @@
   function pvPanel(sel) {
     var V = pvCore.VIEWS[current.id], hidden = pvCore.HIDDEN[current.id].filter(function (id) { return sel[id]; });
     var res = pvCore.render(current, pview, sel, focusId);
-    var cap = !focusId ? '기능을 넣거나 빼면 그림에 바로 반영됩니다.' : '‘' + (current.items.filter(function (x) { return x.id === focusId; })[0] || {}).name + '’ ' + (sel[focusId] ? (res.parts.indexOf(focusId) === -1 ? '화면 밖 작업입니다.' : '테두리 자리입니다.') : '뺐습니다.');
     return '<div class="pvhd"><p class="lab2">예시 화면</p><div class="pvt" role="group" aria-label="볼 화면">' + V.map(function (n, i) { return '<button type="button" data-pv="' + i + '" aria-pressed="' + (i === pview) + '">' + esc(n) + '</button>'; }).join('') + '</div></div>' +
-      '<p class="pvc">' + esc(cap) + '</p><button type="button" class="pvb" data-zoom="1" aria-label="예시 그림 크게 보기">' + res.svg + '</button>' +
+      '<p class="pvc" id="pvc" aria-live="polite">' + capHtml(focusId, sel, res.parts) + '</p><div class="pvb" id="pvs">' + res.svg + '<div class="pvtip" id="pvtip" hidden></div></div>' +
       (hidden.length ? '<p class="pvh">화면 밖 작업: ' + hidden.map(function (id) { return esc(current.items.filter(function (x) { return x.id === id; })[0].name); }).join(', ') + '</p>' : '') +
-      '<p class="pvn">예시 그림이며 실제 디자인은 달라집니다. 누르면 크게 봅니다.</p>';
+      '<p class="pvn">그림의 조각에 올리거나 누르면 어떤 항목인지 알려 드립니다. 예시 그림이며 실제 디자인은 달라집니다. <button type="button" data-zoom="1" class="pvz-open">크게 보기</button></p>';
+  }
+  function itemOf(id) { return current.items.filter(function (x) { return x.id === id; })[0]; }
+  function priceOf(it) { return it.price + '만원' + (it.max ? '/' + it.unit : ''); }
+  // 안내 문장: 조각에 올렸을 때(hover)와 눌러 골랐을 때(act)
+  function capHtml(id, sel, parts, hover) {
+    if (!id) return '기능을 넣거나 빼면 그림에 바로 반영됩니다. 그림의 조각을 눌러 보세요.';
+    var it = itemOf(id); if (!it) return '';
+    var on = !!sel[id], where = on && parts && parts.indexOf(id) === -1 ? ' 화면 밖 작업입니다.' : '';
+    var head = '<b>' + esc(it.name) + '</b> · ' + priceOf(it) + (on ? '' : ' · 지금은 뺐습니다');
+    if (hover) return head + ' — ' + esc(it.desc) + ' (눌러서 선택)';
+    var act = !on ? '' : it.group === 'need' ? ' <em>필수 항목이라 뺄 수 없습니다.</em>' : ' <button type="button" class="pvx" data-pvx="' + id + '">이 항목 빼기</button>';
+    return head + ' — ' + esc(it.desc) + where + act;
+  }
+  function flashItem(id) {
+    var f = host.querySelector('[data-c="' + id + '"],[data-a="' + id + '"]'), row = f && f.closest('.it'); if (!row) return;
+    row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+    row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function decorate() {
+    [].forEach.call(host.querySelectorAll('.pv-part'), function (g) {
+      var it = itemOf(g.getAttribute('data-feat')); if (!it) return;
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', it.name + ', ' + priceOf(it) + '. 눌러서 선택');
+    });
   }
   function loadPv() {
     if (pvCore || pvLoading) return; pvLoading = true;
-    var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=20261213-1';
+    var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=20261213-3';
     sc.onload = function () { pvCore = root.EstimatePreviewCore; if (pvCore && !kMode) render(); };
     document.head.appendChild(sc);
   }
   var tot0 = null;
+  function pickPart(g, kb) {
+    focusId = g.getAttribute('data-feat'); var id = focusId; render(); flashItem(id);
+    if (kb) { var n = host.querySelector('.pv-part[data-feat="' + id + '"]'); n && n.focus(); }
+  }
   host.addEventListener('click', function (e) {
+    var g = e.target.closest('.pv-part'); if (g) { pickPart(g); return; }
     var b = e.target.closest('button'); if (!b) return;
     var sel = states[current.id];
+    if (b.dataset.pvx) { focusId = b.dataset.pvx; states[current.id] = setQty(current, sel, b.dataset.pvx, 0).sel; render(); var t0 = $('#tot'); if (t0) t0.classList.add('pop'); return; }
     if (b.dataset.rt) { rtab = b.dataset.rt; if (rtab === 'pv') loadPv(); render(); return; }
     if (b.dataset.pv) { pview = +b.dataset.pv; render(); return; }
     if (b.dataset.zoom) { zoomPv(); return; }
@@ -353,6 +382,29 @@
     focusId = c.dataset.c; states[current.id] = setQty(current, states[current.id], c.dataset.c, c.checked ? 1 : 0).sel; render();
     var t = $('#tot'); if (t) t.classList.add('pop');
   });
+  host.addEventListener('keydown', function (e) {
+    var g = e.target.closest && e.target.closest('.pv-part');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickPart(g, true); }
+  });
+  function hov(g, on, ev) {
+    var sel = states[current.id], c = $('#pvc'), tip = $('#pvtip'), box = $('#pvs'); if (!c) return;
+    g.classList.toggle('is-hov', on);
+    if (on) {
+      var id = g.getAttribute('data-feat'), it = itemOf(id);
+      c.innerHTML = capHtml(id, sel, null, true);
+      if (tip && it) { tip.textContent = it.name + ' · ' + priceOf(it); tip.hidden = false; moveTip(ev); }
+    } else { c.innerHTML = capHtml(focusId, sel, null); if (tip) tip.hidden = true; }
+  }
+  function moveTip(ev) {
+    var tip = $('#pvtip'), box = $('#pvs'); if (!tip || tip.hidden || !box || !ev) return;
+    var r = box.getBoundingClientRect(), x = ev.clientX ? ev.clientX - r.left : r.width / 2, y = ev.clientY ? ev.clientY - r.top : 20;
+    tip.style.left = Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 12)) + 'px'; tip.style.top = Math.max(2, y - 34) + 'px';
+  }
+  host.addEventListener('mouseover', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, true, e); });
+  host.addEventListener('mouseout', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, false); });
+  host.addEventListener('mousemove', function (e) { if (e.target.closest('.pv-part')) moveTip(e); });
+  host.addEventListener('focusin', function (e) { var g = e.target.closest && e.target.closest('.pv-part'); if (g) hov(g, true); });
+  host.addEventListener('focusout', function (e) { var g = e.target.closest && e.target.closest('.pv-part'); if (g) hov(g, false); });
   host.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset && d.dataset.g) openGroups[d.dataset.g] = d.open; }, true);
   function zoomPv() {
     var dlg = document.getElementById('pvz');
