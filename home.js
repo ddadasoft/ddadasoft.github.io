@@ -289,7 +289,7 @@
   var kFocus = null, svPv = root.ServicePreview || null, svLoading = false;
   function loadSv() {
     if (svPv || svLoading) return; svLoading = true;
-    var sc = document.createElement('script'); sc.src = 'service-preview.js?v=20261213-13';
+    var sc = document.createElement('script'); sc.src = 'service-preview.js?v=2a1628e1';
     sc.onload = function () { svPv = root.ServicePreview; if (svPv && kMode) render(); };
     document.head.appendChild(sc);
   }
@@ -427,7 +427,7 @@
   }
   function loadPv() {
     if (pvCore || pvLoading) return; pvLoading = true;
-    var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=20261213-3';
+    var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=e6a88178';
     sc.onload = function () { pvCore = root.EstimatePreviewCore; if (pvCore && !kMode) render(); };
     document.head.appendChild(sc);
   }
@@ -499,6 +499,7 @@
   host.addEventListener('mouseover', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && r.dataset.kid && !r.contains(e.relatedTarget)) kShow(r.dataset.kid, false); });
   host.addEventListener('mouseout', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && !r.contains(e.relatedTarget)) kShow(kFocusId(), false); });
   host.addEventListener('click', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && r.dataset.kid && !e.target.closest('input')) kShow(r.dataset.kid, true); });
+  host.addEventListener('focusin', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && r.dataset.kid) kShow(r.dataset.kid, true); });
   host.addEventListener('mouseover', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, true, e); });
   host.addEventListener('mouseout', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, false); });
   host.addEventListener('mousemove', function (e) { if (e.target.closest('.pv-part')) moveTip(e); });
