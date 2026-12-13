@@ -279,8 +279,8 @@
     }).join('');
     var send = '<a class="send" id="send" href="' + mailto(data.email, mailSubject(current, r), mailBody(data, current, sel, {})) + '">이 견적을 메일로 보내기</a>' +
       '<div class="cact"><button type="button" id="cp">복사</button><button type="button" onclick="print()">인쇄·PDF</button></div>';
-    var panel = rtab === 'pv' && pvCore ? pvPanel(sel) : sumPanel(r);
-    var head = rtab === 'pv' && pvCore
+    var panel = (pvCore ? pvPanel(sel) : '') + '<p class="lab2">추가한 항목</p>' + sumPanel(r);
+    var head = pvCore
       ? '<p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot s"><b id="tot">' + r.supply + '</b><span>만원</span><em>약 ' + r.days + '일 · 부가세 별도</em></p>'
       : '<p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot"><b id="tot">' + r.supply + '</b><span>만원</span></p><p class="vat">부가세 별도 · 포함 ' + won(r.totalWon) + '</p><p class="dys">예상 작업일 약 <b>' + r.days + '일</b></p>';
     var rt = '<div class="rt" role="group" aria-label="오른쪽 보기"><button type="button" data-rt="sum" aria-pressed="' + (rtab === 'sum') + '">고른 항목</button><button type="button" data-rt="pv" aria-pressed="' + (rtab === 'pv') + '">예시 화면</button></div>';
@@ -288,9 +288,16 @@
       '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabs + '</div>' +
       '<div class="cbody"><div class="cl"><p class="cs">1. 가까운 구성을 고르세요</p><div class="presets">' + pre + '</div>' + plat +
       '<p class="cs">2. 기능을 넣고 빼 보세요</p>' + cats + '</div>' +
-      '<aside class="cr"><div class="box">' + head + send + rt + panel +
+      '<aside class="cr"><div class="box">' + head + send + panel +
       '<p class="fine">메일 앱이 열리면 보내기만 누르세요. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다. 확정 금액이 아닌 예상 견적입니다.</p></div></aside></div>';
+    fitSticky();
   }
+  // 오른쪽 상자가 화면보다 길면 따라다니지 않고 흐름대로 둔다(상자 안에서 따로 스크롤하지 않기 위해).
+  function fitSticky() {
+    var cr = host.querySelector('.cr'), bx = cr && cr.querySelector('.box'); if (!bx) return;
+    cr.classList.toggle('tall', bx.offsetHeight > innerHeight - 100);
+  }
+  addEventListener('resize', fitSticky);
   // 고른 항목: 분야별로 접어서 보여 준다. 목록 안에서 따로 스크롤하지 않는다.
   function sumPanel(r) {
     if (!r.lines.length) return '<p class="empty">왼쪽에서 기능을 고르면 여기에 쌓입니다.</p>';
@@ -304,7 +311,7 @@
     var V = pvCore.VIEWS[current.id], hidden = pvCore.HIDDEN[current.id].filter(function (id) { return sel[id]; });
     var res = pvCore.render(current, pview, sel, focusId);
     var cap = !focusId ? '기능을 넣거나 빼면 그림에 바로 반영됩니다.' : '‘' + (current.items.filter(function (x) { return x.id === focusId; })[0] || {}).name + '’ ' + (sel[focusId] ? (res.parts.indexOf(focusId) === -1 ? '화면 밖 작업입니다.' : '테두리 자리입니다.') : '뺐습니다.');
-    return '<div class="pvt" role="group" aria-label="볼 화면">' + V.map(function (n, i) { return '<button type="button" data-pv="' + i + '" aria-pressed="' + (i === pview) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+    return '<div class="pvhd"><p class="lab2">예시 화면</p><div class="pvt" role="group" aria-label="볼 화면">' + V.map(function (n, i) { return '<button type="button" data-pv="' + i + '" aria-pressed="' + (i === pview) + '">' + esc(n) + '</button>'; }).join('') + '</div></div>' +
       '<p class="pvc">' + esc(cap) + '</p><button type="button" class="pvb" data-zoom="1" aria-label="예시 그림 크게 보기">' + res.svg + '</button>' +
       (hidden.length ? '<p class="pvh">화면 밖 작업: ' + hidden.map(function (id) { return esc(current.items.filter(function (x) { return x.id === id; })[0].name); }).join(', ') + '</p>' : '') +
       '<p class="pvn">예시 그림이며 실제 디자인은 달라집니다. 누르면 크게 봅니다.</p>';
@@ -312,7 +319,7 @@
   function loadPv() {
     if (pvCore || pvLoading) return; pvLoading = true;
     var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=20261213-1';
-    sc.onload = function () { pvCore = root.EstimatePreviewCore; if (pvCore && rtab === 'pv' && !kMode) render(); };
+    sc.onload = function () { pvCore = root.EstimatePreviewCore; if (pvCore && !kMode) render(); };
     document.head.appendChild(sc);
   }
   var tot0 = null;
