@@ -1,9 +1,9 @@
 /* ddadasoft v7 — 로고(Pick) 기반 디자인 시스템
-   색: Pick Red #D63A18, Ink #121418, Gray #6B7079, Paper #FFFFFF */
+   색: Teal #0E7C86, Ink #121418, Gray #6B7079, Paper #FFFFFF */
 :root{
   --ink:#121418;
   --ink-2:#1C1F24;
-  --red:#D63A18;
+  --red:#0E7C86;
   --gray:#6B7079;
   --muted:#5E636B;
   --paper:#FFFFFF;
@@ -67,7 +67,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;
   background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--red);white-space:nowrap}
-.btn:hover{background:#B92F12;border-color:#B92F12}
+.btn:hover{background:#0A646C;border-color:#0A646C}
 .btn.lg{min-height:54px;padding:14px 24px;font-size:17px}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}
 .btn.line:hover{background:rgba(127,127,127,.12)}
@@ -134,7 +134,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .shot .bar::before{content:"";width:8px;height:8px;background:var(--red);margin-right:6px}
 .shot img,.shot video{width:100%}
 .case-copy h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#FBEDE9;color:#9E2A10;margin:0 0 16px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#E3F1F2;color:#0A646C;margin:0 0 16px}
 .badge::before{content:"";width:7px;height:7px;background:var(--red)}
 .badge.ok{background:#E9F4EE;color:#17633D}
 .badge.ok::before{background:#1E8A53;border-radius:50%}
@@ -200,7 +200,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .svc-desc{display:block;color:#3D4249;font-size:16px;line-height:1.65;margin-top:4px;max-width:46em}
 .svc-kt{display:block;font-size:13.5px;color:var(--muted);margin-top:6px}
 .svc-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;min-width:150px}
-.svc .start{font-size:13px;font-weight:700;color:#9E2A10;background:#FBEDE9;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.svc .start{font-size:13px;font-weight:700;color:#0A646C;background:#E3F1F2;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .svc .price{font-size:14px;color:var(--muted);white-space:nowrap}
 .svc .price b{font-size:20px;color:var(--ink);font-weight:800;letter-spacing:-0.02em}
 .svc .go{font-size:14px;font-weight:700;color:var(--red);white-space:nowrap}
@@ -456,7 +456,7 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.65}
 .prj-scale dt{font-size:14.5px;color:var(--muted)}
 .prj-scale dd{margin:0;font-weight:800;text-align:right;letter-spacing:-0.01em}
 .page-hero .eyebrow,.nf .eyebrow{color:var(--on-ink-2)}.nf .eyebrow{color:var(--muted)}
-.svc .go,.pc-kind,.prj-kind,.story .k{color:#B32D10}
+.svc .go,.pc-kind,.prj-kind,.story .k{color:#0A646C}
 .soft .svc:hover{background:#fff}
 .soft .svc-list>li{border-color:#DCDDE0}
 .soft .starter{background:#fff;border:1px solid var(--line)}

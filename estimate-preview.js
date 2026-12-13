@@ -640,6 +640,7 @@
 
   var core = { render: render, viewsOf: viewsOf, VIEWS: VIEWS, HIDDEN: HIDDEN };
   if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
+  root.EstimatePreviewCore = core;
 
   /* ───── 화면 ───── */
   var panel = document.getElementById('preview');

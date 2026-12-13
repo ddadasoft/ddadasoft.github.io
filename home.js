@@ -204,13 +204,64 @@
   var states = {}, current = data.types[0];
   data.types.forEach(function (t) { states[t.id] = initial(t); });
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+  // 크몽 패키지: 아래 '크몽 서비스' 목록(#services)에서 읽어 와 한 곳만 고치면 되게 한다.
+  var kGroups = [].map.call(document.querySelectorAll('#services .svc-group'), function (g) {
+    var h = g.querySelector('h3'), cnt = h && h.querySelector('.cnt'), d = g.querySelector('header p');
+    return {
+      name: h ? h.textContent.replace(cnt ? cnt.textContent : '', '').trim() : '', desc: d ? d.textContent.trim() : '',
+      items: [].map.call(g.querySelectorAll('a.svc'), function (a) {
+        var q = function (x) { var e = a.querySelector(x); return e ? e.textContent.trim() : ''; };
+        return { id: a.dataset.gig, name: q('.svc-name'), desc: q('.svc-desc'), price: +a.dataset.price || 0, href: a.href, start: q('.start'), build: q('.build') };
+      })
+    };
+  }).filter(function (g) { return g.items.length; });
+  var kAll = []; kGroups.forEach(function (g) { kAll = kAll.concat(g.items); });
+  var kMode = false, kSel = {};
+  var rtab = 'sum', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
+  function kPicked() { return kAll.filter(function (x) { return kSel[x.id]; }); }
+  function kSum() { return kPicked().reduce(function (a, x) { return a + x.price; }, 0); }
+  function kText() {
+    var p = kPicked();
+    return ['[선택한 크몽 서비스] ' + p.length + '개 · 시작가 합계 ' + won(kSum()) + ' (가장 작은 패키지 기준)', ''].concat(p.map(function (x) {
+      return '- ' + x.name + ': ' + won(x.price) + '~ ' + x.href;
+    })).join('\n');
+  }
+  function renderK() {
+    var p = kPicked(), n = p.length;
+    var cats = kGroups.map(function (g) {
+      return '<div class="cg"><h3>' + esc(g.name) + '</h3>' + g.items.map(function (x) {
+        var on = !!kSel[x.id];
+        return '<div class="it kit' + (on ? ' on' : '') + '"><label class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></label>' +
+          '<span class="pr">' + x.price.toLocaleString('ko-KR') + '원~<a href="' + esc(x.href) + '" target="_blank" rel="noopener">크몽에서 보기 ↗</a></span>' +
+          '<input type="checkbox" ' + (on ? 'checked ' : '') + 'data-k="' + x.id + '" aria-label="' + esc(x.name) + '"></div>';
+      }).join('') + '</div>';
+    }).join('');
+    var lines = p.map(function (x) { return '<li><span>' + esc(x.name) + '</span><span>' + x.price.toLocaleString('ko-KR') + '원~</span></li>'; }).join('');
+    var href = n ? mailto(data.email, '[견적 요청] 크몽 패키지 ' + n + '개 · 시작가 합계 ' + won(kSum()),
+      '안녕하세요. 견적 계산기에서 고른 크몽 서비스로 문의합니다.\n\n' + kText() + '\n\n[원하는 일정] \n\n[참고 사이트·자료] \n') : '';
+    host.innerHTML = '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabsHtml() + '</div>' +
+      '<div class="cbody"><div class="cl"><p class="cs">필요한 서비스를 고르세요</p><p class="kn">크몽에서 바로 주문할 수 있는 정해진 패키지입니다. 가격은 가장 작은 패키지의 시작가이고, 크몽에서 패키지 구성과 작업 기간을 볼 수 있습니다.</p>' +
+      '<nav class="kjump" aria-label="분야">' + kGroups.map(function (g, i) { return '<a href="#kg' + i + '">' + esc(g.name) + ' <span>' + g.items.length + '</span></a>'; }).join('') + '</nav>' +
+      cats.replace(/<div class="cg">/g, function () { var i = (renderK.i = (renderK.i || 0) + 1) - 1; return '<div class="cg" id="kg' + (i % kGroups.length) + '">'; }) + '</div>' +
+      '<aside class="cr"><div class="box"><p class="lab">크몽 패키지 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
+      '<p class="vat">시작가 합계 · 패키지에 따라 달라집니다</p><ul class="ln">' + (lines || '<li><span>왼쪽에서 서비스를 고르면 여기에 쌓입니다</span></li>') + '</ul>' +
+      (n ? '<a class="send" id="send" href="' + href + '">선택한 서비스를 메일로 보내기</a>' : '<span class="send off" id="send">서비스를 먼저 고르세요</span>') +
+      '<div class="cact"><button type="button" id="kcp">복사</button><button type="button" id="kclr">모두 해제</button></div>' +
+      '<p class="fine">크몽에서 직접 주문하거나, 선택 내용을 메일로 보내 상담받을 수 있습니다. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다.</p></div></aside></div>';
+  }
+  function tabsHtml() {
+    var t = data.types.map(function (t) {
+      return '<button type="button" role="tab" class="ct" aria-selected="' + (!kMode && t.id === current.id) + '" data-t="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.short) + '</span></button>';
+    }).join('');
+    if (kAll.length) t += '<button type="button" role="tab" class="ct" aria-selected="' + kMode + '" data-t="kmong"><b>크몽 패키지 서비스</b><span>정해진 패키지 ' + kAll.length + '개, 분야별로 고르기</span></button>';
+    return t;
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function render() {
+    if (kMode) { renderK.i = 0; return renderK(); }
     var sel = states[current.id], r = compute(current, sel, data.vat);
-    var tabs = data.types.map(function (t) {
-      return '<button type="button" role="tab" class="ct" aria-selected="' + (t.id === current.id) + '" data-t="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.short) + '</span></button>';
-    }).join('');
+    var tabs = tabsHtml();
     var pre = current.presets.map(function (p) {
       return '<button type="button" class="cpc" aria-pressed="' + samePreset(current, sel, p) + '" data-p="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span></button>';
     }).join('');
@@ -226,26 +277,59 @@
         return '<label class="it' + (q ? ' on' : '') + '"><span class="tx"><b>' + esc(it.name) + (locked ? ' <i>필수</i>' : '') + '</b><small>' + esc(it.desc) + '</small></span><span class="pr">' + (it.price * (it.max ? 1 : 1)) + '만' + (it.max ? '/' + it.unit : '') + '</span>' + ctl + '</label>';
       }).join('') + '</div>';
     }).join('');
-    var lines = r.lines.map(function (l) { return '<li><span>' + esc(lineName(l)) + '</span><span>' + l.price + '만</span></li>'; }).join('');
+    var send = '<a class="send" id="send" href="' + mailto(data.email, mailSubject(current, r), mailBody(data, current, sel, {})) + '">이 견적을 메일로 보내기</a>' +
+      '<div class="cact"><button type="button" id="cp">복사</button><button type="button" onclick="print()">인쇄·PDF</button></div>';
+    var panel = rtab === 'pv' && pvCore ? pvPanel(sel) : sumPanel(r);
+    var head = rtab === 'pv' && pvCore
+      ? '<p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot s"><b id="tot">' + r.supply + '</b><span>만원</span><em>약 ' + r.days + '일 · 부가세 별도</em></p>'
+      : '<p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot"><b id="tot">' + r.supply + '</b><span>만원</span></p><p class="vat">부가세 별도 · 포함 ' + won(r.totalWon) + '</p><p class="dys">예상 작업일 약 <b>' + r.days + '일</b></p>';
+    var rt = '<div class="rt" role="group" aria-label="오른쪽 보기"><button type="button" data-rt="sum" aria-pressed="' + (rtab === 'sum') + '">고른 항목</button><button type="button" data-rt="pv" aria-pressed="' + (rtab === 'pv') + '">예시 화면</button></div>';
     host.innerHTML =
       '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabs + '</div>' +
       '<div class="cbody"><div class="cl"><p class="cs">1. 가까운 구성을 고르세요</p><div class="presets">' + pre + '</div>' + plat +
       '<p class="cs">2. 기능을 넣고 빼 보세요</p>' + cats + '</div>' +
-      '<aside class="cr"><div class="box"><p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot"><b id="tot">' + r.supply + '</b><span>만원</span></p><p class="vat">부가세 별도 · 포함 ' + won(r.totalWon) + '</p>' +
-      '<p class="dys">예상 작업일 약 <b>' + r.days + '일</b></p><ul class="ln">' + lines + '</ul>' +
-      '<a class="send" id="send" href="' + mailto(data.email, mailSubject(current, r), mailBody(data, current, sel, {})) + '">이 견적을 메일로 보내기</a>' +
-      '<div class="cact"><button type="button" id="cp">복사</button><button type="button" onclick="print()">인쇄·PDF</button></div>' +
+      '<aside class="cr"><div class="box">' + head + send + rt + panel +
       '<p class="fine">메일 앱이 열리면 보내기만 누르세요. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다. 확정 금액이 아닌 예상 견적입니다.</p></div></aside></div>';
+  }
+  // 고른 항목: 분야별로 접어서 보여 준다. 목록 안에서 따로 스크롤하지 않는다.
+  function sumPanel(r) {
+    if (!r.lines.length) return '<p class="empty">왼쪽에서 기능을 고르면 여기에 쌓입니다.</p>';
+    return '<div class="grp">' + groupLines(r.lines).map(function (g) {
+      var key = current.id + ':' + g.name, open = openGroups[key] !== false;
+      return '<details' + (open ? ' open' : '') + ' data-g="' + esc(key) + '"><summary><span>' + esc(g.name) + ' <i>' + g.lines.length + '</i></span><b>' + g.sum + '만</b></summary><ul>' +
+        g.lines.map(function (l) { return '<li><span>' + esc(lineName(l)) + '</span><span>' + l.price + '만</span></li>'; }).join('') + '</ul></details>';
+    }).join('') + '</div>';
+  }
+  function pvPanel(sel) {
+    var V = pvCore.VIEWS[current.id], hidden = pvCore.HIDDEN[current.id].filter(function (id) { return sel[id]; });
+    var res = pvCore.render(current, pview, sel, focusId);
+    var cap = !focusId ? '기능을 넣거나 빼면 그림에 바로 반영됩니다.' : '‘' + (current.items.filter(function (x) { return x.id === focusId; })[0] || {}).name + '’ ' + (sel[focusId] ? (res.parts.indexOf(focusId) === -1 ? '화면 밖 작업입니다.' : '테두리 자리입니다.') : '뺐습니다.');
+    return '<div class="pvt" role="group" aria-label="볼 화면">' + V.map(function (n, i) { return '<button type="button" data-pv="' + i + '" aria-pressed="' + (i === pview) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+      '<p class="pvc">' + esc(cap) + '</p><button type="button" class="pvb" data-zoom="1" aria-label="예시 그림 크게 보기">' + res.svg + '</button>' +
+      (hidden.length ? '<p class="pvh">화면 밖 작업: ' + hidden.map(function (id) { return esc(current.items.filter(function (x) { return x.id === id; })[0].name); }).join(', ') + '</p>' : '') +
+      '<p class="pvn">예시 그림이며 실제 디자인은 달라집니다. 누르면 크게 봅니다.</p>';
+  }
+  function loadPv() {
+    if (pvCore || pvLoading) return; pvLoading = true;
+    var sc = document.createElement('script'); sc.src = 'estimate-preview.js?v=20261213-1';
+    sc.onload = function () { pvCore = root.EstimatePreviewCore; if (pvCore && rtab === 'pv' && !kMode) render(); };
+    document.head.appendChild(sc);
   }
   var tot0 = null;
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var sel = states[current.id];
-    if (b.dataset.t) { current = data.types.filter(function (t) { return t.id === b.dataset.t; })[0]; }
+    if (b.dataset.rt) { rtab = b.dataset.rt; if (rtab === 'pv') loadPv(); render(); return; }
+    if (b.dataset.pv) { pview = +b.dataset.pv; render(); return; }
+    if (b.dataset.zoom) { zoomPv(); return; }
+    if (b.id === 'kcp') { navigator.clipboard && navigator.clipboard.writeText(kText()).then(function () { b.textContent = '복사됨'; }); return; }
+    if (b.id === 'kclr') { kSel = {}; render(); return; }
+    if (b.dataset.t === 'kmong') { kMode = true; }
+    else if (b.dataset.t) { kMode = false; pview = 0; focusId = null; current = data.types.filter(function (t) { return t.id === b.dataset.t; })[0]; }
     else if (b.dataset.p) { states[current.id] = presetSel(current, current.presets.filter(function (p) { return p.id === b.dataset.p; })[0]); }
     else if (b.dataset.pl) { sel._platform = b.dataset.pl; }
     else if (b.dataset.a || b.dataset.m) {
-      var id = b.dataset.a || b.dataset.m, it = current.items.filter(function (x) { return x.id === id; })[0];
+      var id = b.dataset.a || b.dataset.m; focusId = id; var it = current.items.filter(function (x) { return x.id === id; })[0];
       var q = (sel[id] || 0) + (b.dataset.a ? 1 : -1); states[current.id] = setQty(current, sel, id, Math.max(0, Math.min(it.max, q))).sel;
     } else if (b.id === 'cp') {
       var r = compute(current, sel, data.vat);
@@ -256,11 +340,29 @@
     var t = $('#tot'); if (t) { t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); }
   });
   host.addEventListener('change', function (e) {
-    var c = e.target; if (!c.dataset.c) return;
-    states[current.id] = setQty(current, states[current.id], c.dataset.c, c.checked ? 1 : 0).sel; render();
+    var c = e.target;
+    if (c.dataset.k) { kSel[c.dataset.k] = c.checked; render(); var f = host.querySelector('[data-k="' + c.dataset.k + '"]'); f && f.focus(); return; }
+    if (!c.dataset.c) return;
+    focusId = c.dataset.c; states[current.id] = setQty(current, states[current.id], c.dataset.c, c.checked ? 1 : 0).sel; render();
     var t = $('#tot'); if (t) t.classList.add('pop');
   });
+  host.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset && d.dataset.g) openGroups[d.dataset.g] = d.open; }, true);
+  function zoomPv() {
+    var dlg = document.getElementById('pvz');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'pvz'; dlg.setAttribute('aria-label', '예시 그림');
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    var res = pvCore.render(current, pview, states[current.id], focusId);
+    dlg.innerHTML = '<div class="pvz-in pvb"><button type="button" data-close="1" class="pvz-x">닫기</button>' + res.svg + '<p class="pvn">예시 그림이며 실제 디자인은 달라집니다.</p></div>';
+    dlg.showModal();
+  }
   render();
+  if ('IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadPv(); pio.disconnect(); } }, { rootMargin: '600px 0px' });
+    pio.observe(host);
+  }
 })(this);
 
 /* 스크롤 효과. 없어도 모든 내용이 보인다. */
