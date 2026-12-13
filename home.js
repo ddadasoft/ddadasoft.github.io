@@ -286,12 +286,31 @@
       return '- ' + x.name + ': ' + won(x.price) + '~';
     })).join('\n');
   }
+  var kFocus = null, svPv = root.ServicePreview || null, svLoading = false;
+  function loadSv() {
+    if (svPv || svLoading) return; svLoading = true;
+    var sc = document.createElement('script'); sc.src = 'service-preview.js?v=20261213-13';
+    sc.onload = function () { svPv = root.ServicePreview; if (svPv && kMode) render(); };
+    document.head.appendChild(sc);
+  }
+  function kFocusId() {
+    var g = kGroups[kCat], ids = g.items.map(function (x) { return x.id; });
+    if (kFocus && kById[kFocus] && ids.indexOf(kFocus) > -1) return kFocus;
+    var sel = ids.filter(function (i) { return kSel[i]; })[0];
+    return sel || ids[0];
+  }
+  function kPvHtml(id) {
+    var x = kById[id], res = svPv && x ? svPv.render(id, '') : null;
+    if (!x) return '';
+    return '<p class="lab2">예시 화면</p><p class="pvc" id="svc">' + (res ? '<b>' + esc(x.name) + '</b> · ' + esc(res.scene) : esc(x.name)) + '</p><div class="pvb svp" id="svs">' + (res ? res.svg : '') + '</div><p class="pvn">예시 그림이며 실제 디자인은 달라집니다. 항목에 올리거나 누르면 그림이 바뀝니다.</p>';
+  }
   function renderK() {
+    loadSv();
     var p = kPicked(), n = p.length;
     var cats = [kGroups[kCat]].map(function (g) {
       return '<div class="cg"><h3>' + esc(g.name) + '</h3>' + g.items.map(function (x) {
         var on = !!kSel[x.id];
-        return '<div class="it kit' + (on ? ' on' : '') + '"><label class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></label>' +
+        return '<div class="it kit' + (on ? ' on' : '') + (kFocusId() === x.id ? ' fx' : '') + '" data-kid="' + x.id + '"><label class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></label>' +
           '<span class="pr">' + x.price.toLocaleString('ko-KR') + '원~</span>' +
           '<input type="checkbox" ' + (on ? 'checked ' : '') + 'data-k="' + x.id + '" aria-label="' + esc(x.name) + '"></div>';
       }).join('') + '</div>';
@@ -302,7 +321,7 @@
     host.innerHTML = '<div class="ctabs" role="tablist" aria-label="목적">' + tabsHtml() + '</div>' + subHtml() +
       '<div class="cbody"><div class="cl"><p class="cs">' + esc(kGroups[kCat].name) + '에서 필요한 일을 고르세요</p><p class="kn">필요한 일만 하나씩 골라 보세요. 가격은 가장 작은 범위의 시작가이고, 실제 금액은 범위를 정한 뒤 글로 확정합니다.</p>' +
       cats + (kGroups.length > 1 ? '<p class="kn kmore">다른 분야의 항목도 위 탭에서 함께 고를 수 있습니다. 고른 항목은 오른쪽에 모입니다.</p>' : '') + '</div>' +
-      '<aside class="cr"><div class="box"><p class="lab">개별 서비스 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
+      '<aside class="cr"><div class="box svbox" id="svbox">' + kPvHtml(kFocusId()) + '</div><div class="box"><p class="lab">개별 서비스 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
       '<p class="vat">시작가 합계 · 범위에 따라 달라집니다</p><ul class="ln">' + (lines || '<li><span>왼쪽에서 서비스를 고르면 여기에 쌓입니다</span></li>') + '</ul>' +
       (n ? '<a class="send" id="send" href="' + href + '">선택한 서비스를 메일로 보내기</a>' : '<span class="send off" id="send">서비스를 먼저 고르세요</span>') +
       '<div class="cact"><button type="button" id="kcp">복사</button><button type="button" id="kclr">모두 해제</button></div>' +
@@ -448,7 +467,7 @@
   });
   host.addEventListener('change', function (e) {
     var c = e.target;
-    if (c.dataset.k) { kSel[c.dataset.k] = c.checked; render(); var f = host.querySelector('[data-k="' + c.dataset.k + '"]'); f && f.focus(); return; }
+    if (c.dataset.k) { kSel[c.dataset.k] = c.checked; kFocus = c.dataset.k; render(); var f = host.querySelector('[data-k="' + c.dataset.k + '"]'); f && f.focus(); return; }
     if (!c.dataset.c) return;
     focusId = c.dataset.c; states[current.id] = setQty(current, states[current.id], c.dataset.c, c.checked ? 1 : 0).sel; render();
     var t = $('#tot'); if (t) t.classList.add('pop');
@@ -471,6 +490,15 @@
     var r = box.getBoundingClientRect(), x = ev.clientX ? ev.clientX - r.left : r.width / 2, y = ev.clientY ? ev.clientY - r.top : 20;
     tip.style.left = Math.max(4, Math.min(r.width - tip.offsetWidth - 4, x + 12)) + 'px'; tip.style.top = Math.max(2, y - 34) + 'px';
   }
+  function kShow(id, sticky) {
+    var b = $('#svbox'); if (!b || !id) return;
+    if (sticky) kFocus = id;
+    b.innerHTML = kPvHtml(id);
+    [].forEach.call(host.querySelectorAll('.kit'), function (r) { r.classList.toggle('fx', r.dataset.kid === id); });
+  }
+  host.addEventListener('mouseover', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && r.dataset.kid && !r.contains(e.relatedTarget)) kShow(r.dataset.kid, false); });
+  host.addEventListener('mouseout', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && !r.contains(e.relatedTarget)) kShow(kFocusId(), false); });
+  host.addEventListener('click', function (e) { var r = kMode && e.target.closest && e.target.closest('.kit'); if (r && r.dataset.kid && !e.target.closest('input')) kShow(r.dataset.kid, true); });
   host.addEventListener('mouseover', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, true, e); });
   host.addEventListener('mouseout', function (e) { var g = e.target.closest('.pv-part'); if (g && !g.contains(e.relatedTarget)) hov(g, false); });
   host.addEventListener('mousemove', function (e) { if (e.target.closest('.pv-part')) moveTip(e); });
