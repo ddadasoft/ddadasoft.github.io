@@ -218,7 +218,7 @@
       return '<button type="button" class="cpc s" aria-pressed="' + (sel._platform === p.id) + '" data-pl="' + p.id + '">' + esc(p.name) + '</button>';
     }).join('') + '</div>' : '';
     var cats = categories(current).map(function (c) {
-      return '<div class="cg"><h4>' + esc(c.name) + '</h4>' + c.items.map(function (it) {
+      return '<div class="cg"><h3>' + esc(c.name) + '</h3>' + c.items.map(function (it) {
         var q = sel[it.id] || 0, locked = it.group === 'need';
         var ctl = it.max
           ? '<span class="qty"><button type="button" aria-label="줄이기" data-m="' + it.id + '">−</button><output>' + q + it.unit + '</output><button type="button" aria-label="늘리기" data-a="' + it.id + '">+</button></span>'

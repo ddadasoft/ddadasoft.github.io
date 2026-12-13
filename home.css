@@ -35,9 +35,9 @@ body.home .proof li{background:#fff}body.home .proof b{color:var(--ink)}body.hom
 .cpc b{font-size:15px}.cpc span{font-size:13px;color:var(--muted)}.cpc.s{min-width:0;flex:none;padding:10px 20px}
 .cpc[aria-pressed=true]{border-color:var(--red);background:var(--tint)}
 .cg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 18px 8px;margin-bottom:14px}
-.cg h4{margin:12px 0 4px;font-size:13px;color:var(--red);letter-spacing:.02em}
+.cg h3{margin:12px 0 4px;font-size:13px;color:var(--red);letter-spacing:.02em}
 .it{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #EEF2F6;cursor:pointer;opacity:.62;transition:opacity .2s}
-.cg h4+.it{border-top:0}.it.on{opacity:1}
+.cg h3+.it{border-top:0}.it.on{opacity:1}
 .it .tx{flex:1}.it b{font-size:15.5px}.it b i{font-style:normal;font-size:11.5px;background:#E3F1F2;color:#0A646C;padding:1px 8px;border-radius:99px;margin-left:6px}
 .it small{display:block;color:var(--muted);font-size:13px;line-height:1.45}.it .pr{font-size:14px;font-weight:700;white-space:nowrap}
 .it input{width:22px;height:22px;accent-color:#0E7C86}
@@ -60,7 +60,7 @@ body.home .proof li{background:#fff}body.home .proof b{color:var(--ink)}body.hom
 .story-s{background:#0B1626;color:#EAF1F7;padding:0}.story-s .h2{color:#fff}.story-s .eyebrow{color:#6FE0D2}
 .ss-track{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;height:170vh;position:relative}
 .ss-left,.ss-right{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
-.ss-list{list-style:none;padding:0;margin:26px 0 0}.ss-list li{padding:18px 0 18px 22px;border-left:3px solid #243955;opacity:.4;transition:.2s}
+.ss-list{list-style:none;padding:0;margin:26px 0 0}.ss-list li{padding:18px 0 18px 22px;border-left:3px solid #243955;opacity:.65;transition:.2s}
 .ss-list li.on{opacity:1;border-color:#2FB3BC}.ss-list b{font-size:20px;display:block}.ss-list p{margin:6px 0 0;color:#B8C8DA;font-size:16px}
 .ss-frame{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px #000a;border:1px solid #243955;background:#0E1013}
 .ss-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.06);transition:opacity .25s,transform .4s}
@@ -88,8 +88,8 @@ body.home .quote{background:linear-gradient(180deg,var(--tint),#F7FBFB)}
 /* 등장 */
 .hx .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .hx .rv.in{opacity:1;transform:none}
-.hx .hero h1,.hx .hero .tags,.hx .hero .cta,.hx .hero .sub{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
-.hx .hero .sub{animation-delay:.12s}.hx .hero .tags{animation-delay:.04s}.hx .hero .cta{animation-delay:.32s}
+.hx .hero .tags,.hx .hero .cta{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hx .hero .cta{animation-delay:.2s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 /* 화면이 커지며 들어옴 */
 .zoom{transform:scale(calc(.88 + var(--zp,0)*.12));border-radius:calc(28px - var(--zp,0)*10px);transition:transform .1s linear;box-shadow:0 30px 80px #0B162626}
