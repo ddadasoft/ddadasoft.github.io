@@ -217,7 +217,7 @@
   }).filter(function (g) { return g.items.length; });
   var kAll = []; kGroups.forEach(function (g) { kAll = kAll.concat(g.items); });
   var kMode = false, kSel = {};
-  var rtab = 'sum', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
+  var rtab = 'pv', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
   function kPicked() { return kAll.filter(function (x) { return kSel[x.id]; }); }
   function kSum() { return kPicked().reduce(function (a, x) { return a + x.price; }, 0); }
   function kText() {
