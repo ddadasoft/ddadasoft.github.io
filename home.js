@@ -204,7 +204,7 @@
   var states = {}, current = data.types[0];
   data.types.forEach(function (t) { states[t.id] = initial(t); });
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
-  // 크몽 패키지: 아래 '크몽 서비스' 목록(#services)에서 읽어 와 한 곳만 고치면 되게 한다.
+  // 개별 서비스(분야별 항목): 아래 '크몽 서비스' 목록(#services)에서 읽어 와 한 곳만 고치면 되게 한다.
   var kGroups = [].map.call(document.querySelectorAll('#services .svc-group'), function (g) {
     var h = g.querySelector('h3'), cnt = h && h.querySelector('.cnt'), d = g.querySelector('header p');
     return {
@@ -222,8 +222,8 @@
   function kSum() { return kPicked().reduce(function (a, x) { return a + x.price; }, 0); }
   function kText() {
     var p = kPicked();
-    return ['[선택한 크몽 서비스] ' + p.length + '개 · 시작가 합계 ' + won(kSum()) + ' (가장 작은 패키지 기준)', ''].concat(p.map(function (x) {
-      return '- ' + x.name + ': ' + won(x.price) + '~ ' + x.href;
+    return ['[선택한 서비스] ' + p.length + '개 · 시작가 합계 ' + won(kSum()) + ' (가장 작은 범위 기준)', ''].concat(p.map(function (x) {
+      return '- ' + x.name + ': ' + won(x.price) + '~';
     })).join('\n');
   }
   function renderK() {
@@ -232,28 +232,28 @@
       return '<div class="cg"><h3>' + esc(g.name) + '</h3>' + g.items.map(function (x) {
         var on = !!kSel[x.id];
         return '<div class="it kit' + (on ? ' on' : '') + '"><label class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></label>' +
-          '<span class="pr">' + x.price.toLocaleString('ko-KR') + '원~<a href="' + esc(x.href) + '" target="_blank" rel="noopener">크몽에서 보기 ↗</a></span>' +
+          '<span class="pr">' + x.price.toLocaleString('ko-KR') + '원~</span>' +
           '<input type="checkbox" ' + (on ? 'checked ' : '') + 'data-k="' + x.id + '" aria-label="' + esc(x.name) + '"></div>';
       }).join('') + '</div>';
     }).join('');
     var lines = p.map(function (x) { return '<li><span>' + esc(x.name) + '</span><span>' + x.price.toLocaleString('ko-KR') + '원~</span></li>'; }).join('');
-    var href = n ? mailto(data.email, '[견적 요청] 크몽 패키지 ' + n + '개 · 시작가 합계 ' + won(kSum()),
-      '안녕하세요. 견적 계산기에서 고른 크몽 서비스로 문의합니다.\n\n' + kText() + '\n\n[원하는 일정] \n\n[참고 사이트·자료] \n') : '';
+    var href = n ? mailto(data.email, '[견적 요청] 개별 서비스 ' + n + '개 · 시작가 합계 ' + won(kSum()),
+      '안녕하세요. 견적 계산기에서 고른 서비스로 문의합니다.\n\n' + kText() + '\n\n[원하는 일정] \n\n[참고 사이트·자료] \n') : '';
     host.innerHTML = '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabsHtml() + '</div>' +
-      '<div class="cbody"><div class="cl"><p class="cs">필요한 서비스를 고르세요</p><p class="kn">크몽에서 바로 주문할 수 있는 정해진 패키지입니다. 가격은 가장 작은 패키지의 시작가이고, 크몽에서 패키지 구성과 작업 기간을 볼 수 있습니다.</p>' +
+      '<div class="cbody"><div class="cl"><p class="cs">필요한 서비스를 고르세요</p><p class="kn">필요한 일만 하나씩 골라 보세요. 가격은 가장 작은 범위의 시작가이고, 실제 금액은 범위를 정한 뒤 글로 확정합니다.</p>' +
       '<nav class="kjump" aria-label="분야">' + kGroups.map(function (g, i) { return '<a href="#kg' + i + '">' + esc(g.name) + ' <span>' + g.items.length + '</span></a>'; }).join('') + '</nav>' +
       cats.replace(/<div class="cg">/g, function () { var i = (renderK.i = (renderK.i || 0) + 1) - 1; return '<div class="cg" id="kg' + (i % kGroups.length) + '">'; }) + '</div>' +
-      '<aside class="cr"><div class="box"><p class="lab">크몽 패키지 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
-      '<p class="vat">시작가 합계 · 패키지에 따라 달라집니다</p><ul class="ln">' + (lines || '<li><span>왼쪽에서 서비스를 고르면 여기에 쌓입니다</span></li>') + '</ul>' +
+      '<aside class="cr"><div class="box"><p class="lab">개별 서비스 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
+      '<p class="vat">시작가 합계 · 범위에 따라 달라집니다</p><ul class="ln">' + (lines || '<li><span>왼쪽에서 서비스를 고르면 여기에 쌓입니다</span></li>') + '</ul>' +
       (n ? '<a class="send" id="send" href="' + href + '">선택한 서비스를 메일로 보내기</a>' : '<span class="send off" id="send">서비스를 먼저 고르세요</span>') +
       '<div class="cact"><button type="button" id="kcp">복사</button><button type="button" id="kclr">모두 해제</button></div>' +
-      '<p class="fine">크몽에서 직접 주문하거나, 선택 내용을 메일로 보내 상담받을 수 있습니다. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다.</p></div></aside></div>';
+      '<p class="fine">선택 내용을 메일로 보내 상담받을 수 있습니다. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다.</p></div></aside></div>';
   }
   function tabsHtml() {
     var t = data.types.map(function (t) {
       return '<button type="button" role="tab" class="ct" aria-selected="' + (!kMode && t.id === current.id) + '" data-t="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.short) + '</span></button>';
     }).join('');
-    if (kAll.length) t += '<button type="button" role="tab" class="ct" aria-selected="' + kMode + '" data-t="kmong"><b>크몽 패키지 서비스</b><span>정해진 패키지 ' + kAll.length + '개, 분야별로 고르기</span></button>';
+    if (kAll.length) t += '<button type="button" role="tab" class="ct" aria-selected="' + kMode + '" data-t="kmong"><b>개별 서비스</b><span>필요한 일만 ' + kAll.length + '개 항목에서 골라 시작가 보기</span></button>';
     return t;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
