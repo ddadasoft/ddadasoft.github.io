@@ -222,5 +222,5 @@ div.pvb svg{display:block;width:100%;height:auto}
 @media(max-width:900px){.svbox{order:-1}}
 @media(max-width:560px){.ct span{display:none}.ct{padding:10px}.ctabs{gap:8px}.ct b{font-size:14px}}
 @media(max-width:560px){.ct{flex-direction:row;align-items:center;gap:8px}.ct .ci{margin:0;flex:none}.ct b{flex:1;min-width:0}}
-@media(max-width:900px){.cbody:has(.svbox) .cr{display:contents}.svbox{order:-1;position:sticky;top:56px;z-index:5;background:#fff;box-shadow:0 8px 20px #0a1c2a18}.svbox .svp svg{max-height:130px;margin:0 auto}}
+@media(max-width:900px){.cbody:has(.svbox) .cr{display:contents}.svbox{order:-1;position:sticky;top:56px;z-index:5;box-shadow:0 8px 20px #0a1c2a18}.svbox .svp svg{max-height:130px;margin:0 auto}}
 @media(max-width:900px){.cbody:has(.svbox) .svbox{padding:10px 12px}.svbox .lab2,.svbox .pvn{display:none}.svbox .pvc{margin:0 0 6px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svbox .svp svg{max-height:110px}}
