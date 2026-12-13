@@ -216,7 +216,7 @@
     };
   }).filter(function (g) { return g.items.length; });
   var kAll = []; kGroups.forEach(function (g) { kAll = kAll.concat(g.items); });
-  var kMode = false, kSel = {};
+  var kMode = false, kSel = {}, kCat = 0;
   var rtab = 'pv', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
   function kPicked() { return kAll.filter(function (x) { return kSel[x.id]; }); }
   function kSum() { return kPicked().reduce(function (a, x) { return a + x.price; }, 0); }
@@ -228,7 +228,7 @@
   }
   function renderK() {
     var p = kPicked(), n = p.length;
-    var cats = kGroups.map(function (g) {
+    var cats = [kGroups[kCat]].map(function (g) {
       return '<div class="cg"><h3>' + esc(g.name) + '</h3>' + g.items.map(function (x) {
         var on = !!kSel[x.id];
         return '<div class="it kit' + (on ? ' on' : '') + '"><label class="tx"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + '</small></label>' +
@@ -240,9 +240,8 @@
     var href = n ? mailto(data.email, '[견적 요청] 개별 서비스 ' + n + '개 · 시작가 합계 ' + won(kSum()),
       '안녕하세요. 견적 계산기에서 고른 서비스로 문의합니다.\n\n' + kText() + '\n\n[원하는 일정] \n\n[참고 사이트·자료] \n') : '';
     host.innerHTML = '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabsHtml() + '</div>' +
-      '<div class="cbody"><div class="cl"><p class="cs">필요한 서비스를 고르세요</p><p class="kn">필요한 일만 하나씩 골라 보세요. 가격은 가장 작은 범위의 시작가이고, 실제 금액은 범위를 정한 뒤 글로 확정합니다.</p>' +
-      '<nav class="kjump" aria-label="분야">' + kGroups.map(function (g, i) { return '<a href="#kg' + i + '">' + esc(g.name) + ' <span>' + g.items.length + '</span></a>'; }).join('') + '</nav>' +
-      cats.replace(/<div class="cg">/g, function () { var i = (renderK.i = (renderK.i || 0) + 1) - 1; return '<div class="cg" id="kg' + (i % kGroups.length) + '">'; }) + '</div>' +
+      '<div class="cbody"><div class="cl"><p class="cs">' + esc(kGroups[kCat].name) + '에서 필요한 일을 고르세요</p><p class="kn">필요한 일만 하나씩 골라 보세요. 가격은 가장 작은 범위의 시작가이고, 실제 금액은 범위를 정한 뒤 글로 확정합니다.</p>' +
+      cats + (kGroups.length > 1 ? '<p class="kn kmore">다른 분야의 항목도 위 탭에서 함께 고를 수 있습니다. 고른 항목은 오른쪽에 모입니다.</p>' : '') + '</div>' +
       '<aside class="cr"><div class="box"><p class="lab">개별 서비스 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
       '<p class="vat">시작가 합계 · 범위에 따라 달라집니다</p><ul class="ln">' + (lines || '<li><span>왼쪽에서 서비스를 고르면 여기에 쌓입니다</span></li>') + '</ul>' +
       (n ? '<a class="send" id="send" href="' + href + '">선택한 서비스를 메일로 보내기</a>' : '<span class="send off" id="send">서비스를 먼저 고르세요</span>') +
@@ -253,7 +252,10 @@
     var t = data.types.map(function (t) {
       return '<button type="button" role="tab" class="ct" aria-selected="' + (!kMode && t.id === current.id) + '" data-t="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.short) + '</span></button>';
     }).join('');
-    if (kAll.length) t += '<button type="button" role="tab" class="ct" aria-selected="' + kMode + '" data-t="kmong"><b>개별 서비스</b><span>필요한 일만 ' + kAll.length + '개 항목에서 골라 시작가 보기</span></button>';
+    t += kGroups.map(function (g, i) {
+      var c = g.items.filter(function (x) { return kSel[x.id]; }).length, mn = Math.min.apply(null, g.items.map(function (x) { return x.price; }));
+      return '<button type="button" role="tab" class="ct" aria-selected="' + (kMode && kCat === i) + '" data-t="kmong" data-kc="' + i + '"><b>' + esc(g.name) + (c ? ' <i class="kc">' + c + '</i>' : '') + '</b><span>' + g.items.length + '개 항목 · ' + mn.toLocaleString('ko-KR') + '원부터</span></button>';
+    }).join('');
     return t;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -360,7 +362,7 @@
     if (b.dataset.zoom) { zoomPv(); return; }
     if (b.id === 'kcp') { navigator.clipboard && navigator.clipboard.writeText(kText()).then(function () { b.textContent = '복사됨'; }); return; }
     if (b.id === 'kclr') { kSel = {}; render(); return; }
-    if (b.dataset.t === 'kmong') { kMode = true; }
+    if (b.dataset.t === 'kmong') { kMode = true; kCat = +b.dataset.kc || 0; }
     else if (b.dataset.t) { kMode = false; pview = 0; focusId = null; current = data.types.filter(function (t) { return t.id === b.dataset.t; })[0]; }
     else if (b.dataset.p) { states[current.id] = presetSel(current, current.presets.filter(function (p) { return p.id === b.dataset.p; })[0]); }
     else if (b.dataset.pl) { sel._platform = b.dataset.pl; }

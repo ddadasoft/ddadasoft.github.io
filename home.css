@@ -203,3 +203,6 @@ div.pvb svg{display:block;width:100%;height:auto}
 .pvz-open{all:unset;cursor:zoom-in;color:#6FE0D2;text-decoration:underline;font-weight:700}
 .it.flash{animation:flash 1.3s ease-out}@keyframes flash{0%,40%{background:#D5EFF0;box-shadow:0 0 0 2px #0E7C86}100%{background:transparent;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.it.flash{animation:none;background:#D5EFF0}}
+
+.kc{font-style:normal;display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:99px;background:#0E7C86;color:#fff;font-size:12px;text-align:center;line-height:18px}
+.kmore{margin-top:16px}
