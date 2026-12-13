@@ -216,6 +216,29 @@
     };
   }).filter(function (g) { return g.items.length; });
   var kAll = []; kGroups.forEach(function (g) { kAll = kAll.concat(g.items); });
+  // 루트 카테고리: 목적 기준 6개. 각 루트에 '새로 만들기'(유형 계산)와 '필요한 일만 맡기기'(개별 서비스)가 함께 들어간다.
+  // n1~n8은 계산기에서 먼저 받는 개별 서비스(크몽 공개 시세를 보고 정한 시작가).
+  var kExtra = {
+    n1: ['상품 엑셀 일괄 등록·수정', '엑셀 한 장으로 상품·옵션·가격을 한 번에 올리고 고치는 도구를 만듭니다.', 39000],
+    n2: ['주문·배송 알림 자동 발송', '주문과 배송 상태가 바뀌면 고객에게 문자·알림톡이 자동으로 나가게 합니다.', 59000],
+    n3: ['회원가입·로그인 추가', '이메일·소셜 로그인과 회원 정보 화면을 기존 사이트에 붙입니다.', 150000],
+    n4: ['외부 서비스 연동 1건', '결제·지도·문자 같은 외부 서비스 한 가지를 사이트에 연결합니다.', 190000],
+    n5: ['앱스토어 심사·출시 대행', '앱 등록 정보, 심사 제출, 반려 사유 대응까지 출시를 대신 진행합니다.', 89000],
+    n6: ['구글 시트 자동화', '구글 시트의 반복 입력·정리·알림을 자동으로 돌게 만듭니다.', 29000],
+    n7: ['슬랙·카카오 알림 봇', '정한 일이 생기면 슬랙·카카오톡으로 알려 주는 봇을 만듭니다.', 49000],
+    n8: ['백업·오류 알림 설정', '서버 자동 백업과 오류가 나면 바로 알려 주는 알림을 설정합니다.', 99000]
+  };
+  Object.keys(kExtra).forEach(function (k) { var e = kExtra[k]; kAll.push({ id: k, name: e[0], desc: e[1], price: e[2] }); });
+  var kById = {}; kAll.forEach(function (x) { kById[x.id] = x; });
+  kGroups = [
+    { name: '홈페이지·랜딩', short: '소개·랜딩, 업체 중개 사이트', types: ['site', 'broker'], ids: ['857114', '857021', '857008', '860226', '857177'] },
+    { name: '쇼핑몰·결제', short: '쇼핑몰 제작·이관, 결제 연동', types: ['shop'], ids: ['856327', '860209', '878318', '860215', '860218', 'n1', 'n2'] },
+    { name: '웹 서비스·관리자', short: '관리자, 업무 시스템, 서비스 출시', types: ['admin'], ids: ['857057', '860088', '856347', 'n3', 'n4'] },
+    { name: '모바일·데스크톱 앱', short: '아이폰 앱, 웹사이트 앱 출시', types: ['app'], ids: ['856342', '856992', '857090', 'n5'] },
+    { name: '자동화·AI·데이터', short: '반복 업무, 챗봇, 데이터 수집', types: ['auto'], ids: ['856338', '857101', '860219', '857135', '857190', '860224', '857076', 'n6', 'n7'] },
+    { name: '서버·검색·분석', short: '배포, 보안 연결, 검색·통계 설정', types: [], ids: ['857152', '889355', '860223', '860225', 'n8'] }
+  ].map(function (g) { g.items = g.ids.map(function (i) { return kById[i]; }).filter(Boolean); return g; });
+  function rootOf(tid) { for (var i = 0; i < kGroups.length; i++) if (kGroups[i].types.indexOf(tid) > -1) return i; return 0; }
   var kMode = false, kSel = {}, kCat = 0;
   var rtab = 'pv', pview = 0, focusId = null, openGroups = {}, pvCore = root.EstimatePreviewCore || null, pvLoading = false;
   function kPicked() { return kAll.filter(function (x) { return kSel[x.id]; }); }
@@ -239,7 +262,7 @@
     var lines = p.map(function (x) { return '<li><span>' + esc(x.name) + '</span><span>' + x.price.toLocaleString('ko-KR') + '원~</span></li>'; }).join('');
     var href = n ? mailto(data.email, '[견적 요청] 개별 서비스 ' + n + '개 · 시작가 합계 ' + won(kSum()),
       '안녕하세요. 견적 계산기에서 고른 서비스로 문의합니다.\n\n' + kText() + '\n\n[원하는 일정] \n\n[참고 사이트·자료] \n') : '';
-    host.innerHTML = '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabsHtml() + '</div>' +
+    host.innerHTML = '<div class="ctabs" role="tablist" aria-label="목적">' + tabsHtml() + '</div>' + subHtml() +
       '<div class="cbody"><div class="cl"><p class="cs">' + esc(kGroups[kCat].name) + '에서 필요한 일을 고르세요</p><p class="kn">필요한 일만 하나씩 골라 보세요. 가격은 가장 작은 범위의 시작가이고, 실제 금액은 범위를 정한 뒤 글로 확정합니다.</p>' +
       cats + (kGroups.length > 1 ? '<p class="kn kmore">다른 분야의 항목도 위 탭에서 함께 고를 수 있습니다. 고른 항목은 오른쪽에 모입니다.</p>' : '') + '</div>' +
       '<aside class="cr"><div class="box"><p class="lab">개별 서비스 · ' + n + '개 선택</p><p class="tot"><b id="tot">' + (kSum() / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '</b><span>만원~</span></p>' +
@@ -249,14 +272,19 @@
       '<p class="fine">선택 내용을 메일로 보내 상담받을 수 있습니다. 선택 내용은 이 화면 안에서만 계산되고 어디에도 저장되지 않습니다.</p></div></aside></div>';
   }
   function tabsHtml() {
-    var t = data.types.map(function (t) {
-      return '<button type="button" role="tab" class="ct" aria-selected="' + (!kMode && t.id === current.id) + '" data-t="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.short) + '</span></button>';
+    return kGroups.map(function (g, i) {
+      var c = g.items.filter(function (x) { return kSel[x.id]; }).length;
+      return '<button type="button" role="tab" class="ct" aria-selected="' + (kCat === i) + '" data-root="' + i + '"><b>' + esc(g.name) + (c ? ' <i class="kc">' + c + '</i>' : '') + '</b><span>' + esc(g.short) + '</span></button>';
     }).join('');
-    t += kGroups.map(function (g, i) {
-      var c = g.items.filter(function (x) { return kSel[x.id]; }).length, mn = Math.min.apply(null, g.items.map(function (x) { return x.price; }));
-      return '<button type="button" role="tab" class="ct" aria-selected="' + (kMode && kCat === i) + '" data-t="kmong" data-kc="' + i + '"><b>' + esc(g.name) + (c ? ' <i class="kc">' + c + '</i>' : '') + '</b><span>' + g.items.length + '개 항목 · ' + mn.toLocaleString('ko-KR') + '원부터</span></button>';
+  }
+  function subHtml() {
+    var g = kGroups[kCat], c = g.items.filter(function (x) { return kSel[x.id]; }).length;
+    var h = g.types.map(function (id) {
+      var t = data.types.filter(function (x) { return x.id === id; })[0];
+      return '<button type="button" class="cpc s" aria-pressed="' + (!kMode && current.id === id) + '" data-t="' + id + '">새로 만들기 · ' + esc(t.name) + '</button>';
     }).join('');
-    return t;
+    h += '<button type="button" class="cpc s" aria-pressed="' + (kMode || !g.types.length) + '" data-t="kmong" data-kc="' + kCat + '">필요한 일만 맡기기 · ' + g.items.length + '개' + (c ? ' (' + c + ' 선택)' : '') + '</button>';
+    return '<div class="plat subnav" role="group" aria-label="진행 방식">' + h + '</div>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -287,7 +315,7 @@
       : '<p class="lab">예상 견적 · ' + esc(current.name) + '</p><p class="tot"><b id="tot">' + r.supply + '</b><span>만원</span></p><p class="vat">부가세 별도 · 포함 ' + won(r.totalWon) + '</p><p class="dys">예상 작업일 약 <b>' + r.days + '일</b></p>';
     var rt = '<div class="rt" role="group" aria-label="오른쪽 보기"><button type="button" data-rt="sum" aria-pressed="' + (rtab === 'sum') + '">고른 항목</button><button type="button" data-rt="pv" aria-pressed="' + (rtab === 'pv') + '">예시 화면</button></div>';
     host.innerHTML =
-      '<div class="ctabs" role="tablist" aria-label="만들 것">' + tabs + '</div>' +
+      '<div class="ctabs" role="tablist" aria-label="목적">' + tabs + '</div>' + subHtml() +
       '<div class="cbody"><div class="cl"><p class="cs">1. 가까운 구성을 고르세요</p><div class="presets">' + pre + '</div>' + plat +
       '<p class="cs">2. 기능을 넣고 빼 보세요</p>' + cats + '</div>' +
       '<aside class="cr"><div class="box">' + head + send + panel +
@@ -362,8 +390,12 @@
     if (b.dataset.zoom) { zoomPv(); return; }
     if (b.id === 'kcp') { navigator.clipboard && navigator.clipboard.writeText(kText()).then(function () { b.textContent = '복사됨'; }); return; }
     if (b.id === 'kclr') { kSel = {}; render(); return; }
-    if (b.dataset.t === 'kmong') { kMode = true; kCat = +b.dataset.kc || 0; }
-    else if (b.dataset.t) { kMode = false; pview = 0; focusId = null; current = data.types.filter(function (t) { return t.id === b.dataset.t; })[0]; }
+    if (b.dataset.root) {
+      kCat = +b.dataset.root || 0; var gt = kGroups[kCat].types;
+      if (!gt.length) kMode = true; else { kMode = false; pview = 0; focusId = null; if (gt.indexOf(current.id) < 0) current = data.types.filter(function (t) { return t.id === gt[0]; })[0]; }
+    }
+    else if (b.dataset.t === 'kmong') { kMode = true; kCat = +b.dataset.kc || 0; }
+    else if (b.dataset.t) { kMode = false; pview = 0; focusId = null; current = data.types.filter(function (t) { return t.id === b.dataset.t; })[0]; kCat = rootOf(current.id); }
     else if (b.dataset.p) { states[current.id] = presetSel(current, current.presets.filter(function (p) { return p.id === b.dataset.p; })[0]); }
     else if (b.dataset.pl) { sel._platform = b.dataset.pl; }
     else if (b.dataset.a || b.dataset.m) {
